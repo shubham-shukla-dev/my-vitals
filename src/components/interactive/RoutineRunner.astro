@@ -1,0 +1,323 @@
+---
+import { GUIDED_ROUTINES } from '../../data/routines';
+import Badge from '../ui/Badge.astro';
+
+const routinesJson = JSON.stringify(GUIDED_ROUTINES);
+---
+
+<section
+  id="runner"
+  class="scroll-mt-20 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-8"
+  data-routine-runner
+  data-routines={routinesJson}
+>
+  <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+    <div>
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Live Guided Session Timer
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
+        Run a Routine Right Here
+      </h2>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">
+        Zero guesswork. Press Play and follow each timed cue sequentially.
+      </p>
+    </div>
+    <button
+      type="button"
+      data-rt-sound
+      aria-pressed="false"
+      class="inline-flex min-h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]"
+    >
+      Chime: Off
+    </button>
+  </div>
+
+  <!-- Routine Selector -->
+  <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+    {GUIDED_ROUTINES.map((r, i) => (
+      <button
+        type="button"
+        id={r.id}
+        data-select-routine={r.id}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 text-left transition-all hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)]"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-bold text-[var(--accent)]">{r.durationLabel}</span>
+          <span class="text-[10px] text-[var(--text-muted)]">{r.steps.length} steps</span>
+        </div>
+        <span class="mt-1 block font-display text-sm font-bold text-[var(--text)]">{r.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Active Runner Stage -->
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Timer Card -->
+    <div class="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 lg:col-span-5">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <Badge variant="accent">
+            <span data-rt-kind>breath</span>
+          </Badge>
+          <span data-rt-step-count class="font-mono text-xs text-[var(--text-muted)]">
+            Step 1 / {GUIDED_ROUTINES[0].steps.length}
+          </span>
+        </div>
+
+        <h3 data-rt-name class="mt-3 font-display text-2xl font-bold text-[var(--text)]">
+          {GUIDED_ROUTINES[0].steps[0].name}
+        </h3>
+        <p data-rt-cue class="mt-2 min-h-[3.25rem] text-sm leading-relaxed text-[var(--text-muted)]">
+          {GUIDED_ROUTINES[0].steps[0].cue}
+        </p>
+
+        <div class="mt-5 text-center">
+          <p data-rt-timer class="font-display text-6xl font-bold tabular-nums tracking-tight text-[var(--text)]">
+            0:45
+          </p>
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
+            <div data-rt-bar class="h-full bg-[var(--accent)] transition-[width] duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          data-rt-prev
+          class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
+        >
+          ← Prev
+        </button>
+        <button
+          type="button"
+          data-rt-play
+          class="inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-contrast)] hover:opacity-90"
+        >
+          Start
+        </button>
+        <button
+          type="button"
+          data-rt-next
+          class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
+        >
+          Next →
+        </button>
+        <button
+          type="button"
+          data-rt-reset
+          class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text-muted)] hover:border-[var(--accent)]"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Queue List -->
+    <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 lg:col-span-7">
+      <div class="mb-2.5 flex items-center justify-between px-1">
+        <p data-rt-title class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+          {GUIDED_ROUTINES[0].title}
+        </p>
+        <p data-rt-level class="text-[11px] text-[var(--text-muted)]">{GUIDED_ROUTINES[0].level}</p>
+      </div>
+      <ol data-rt-list class="max-h-80 space-y-1.5 overflow-y-auto pr-1"></ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const runner = document.querySelector<HTMLElement>('[data-routine-runner]');
+  if (runner) {
+    interface Step { name: string; seconds: number; kind: string; cue: string; }
+    interface Routine { id: string; title: string; durationLabel: string; level: string; goal: string; steps: Step[]; }
+
+    const routines: Routine[] = JSON.parse(runner.dataset.routines ?? '[]');
+    let active = routines[0];
+    let idx = 0;
+    let remaining = active.steps[0].seconds;
+    let intervalId: number | null = null;
+    let soundOn = false;
+    let audioCtx: AudioContext | null = null;
+
+    const kindEl = runner.querySelector<HTMLElement>('[data-rt-kind]')!;
+    const countEl = runner.querySelector<HTMLElement>('[data-rt-step-count]')!;
+    const nameEl = runner.querySelector<HTMLElement>('[data-rt-name]')!;
+    const cueEl = runner.querySelector<HTMLElement>('[data-rt-cue]')!;
+    const timerEl = runner.querySelector<HTMLElement>('[data-rt-timer]')!;
+    const barEl = runner.querySelector<HTMLElement>('[data-rt-bar]')!;
+    const titleEl = runner.querySelector<HTMLElement>('[data-rt-title]')!;
+    const levelEl = runner.querySelector<HTMLElement>('[data-rt-level]')!;
+    const listEl = runner.querySelector<HTMLElement>('[data-rt-list]')!;
+    const playBtn = runner.querySelector<HTMLButtonElement>('[data-rt-play]')!;
+    const prevBtn = runner.querySelector<HTMLButtonElement>('[data-rt-prev]')!;
+    const nextBtn = runner.querySelector<HTMLButtonElement>('[data-rt-next]')!;
+    const resetBtn = runner.querySelector<HTMLButtonElement>('[data-rt-reset]')!;
+    const soundBtn = runner.querySelector<HTMLButtonElement>('[data-rt-sound]')!;
+
+    const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, '0')}`;
+
+    function beep(freq = 520) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.28);
+      } catch {}
+    }
+
+    function stopTimer() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      playBtn.textContent = remaining === 0 && idx === active.steps.length - 1 ? 'Restart' : 'Start';
+    }
+
+    function renderList() {
+      listEl.innerHTML = active.steps
+        .map((s, i) => {
+          const isCur = i === idx;
+          const isDone = i < idx;
+          return `
+            <li>
+              <button
+                type="button"
+                data-rt-jump="${i}"
+                class="flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
+                  isCur
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--text)]'
+                    : isDone
+                      ? 'border-[var(--border)]/60 bg-[var(--surface)]/50 text-[var(--text-muted)] line-through opacity-75'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]/60'
+                }"
+              >
+                <span class="flex min-w-0 items-center gap-2">
+                  <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--surface-muted)] font-mono text-[10px] font-bold">${i + 1}</span>
+                  <span class="truncate">${s.name}</span>
+                </span>
+                <span class="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">${fmt(s.seconds)}</span>
+              </button>
+            </li>
+          `;
+        })
+        .join('');
+      listEl.querySelectorAll<HTMLButtonElement>('[data-rt-jump]').forEach((b) => {
+        b.addEventListener('click', () => {
+          idx = Number(b.dataset.rtJump ?? 0);
+          remaining = active.steps[idx].seconds;
+          renderStep();
+        });
+      });
+    }
+
+    function renderStep() {
+      const step = active.steps[idx];
+      kindEl.textContent = step.kind;
+      countEl.textContent = `Step ${idx + 1} / ${active.steps.length}`;
+      nameEl.textContent = step.name;
+      cueEl.textContent = step.cue;
+      timerEl.textContent = fmt(remaining);
+      const pct = Math.round(((step.seconds - remaining) / Math.max(1, step.seconds)) * 100);
+      barEl.style.width = `${pct}%`;
+      titleEl.textContent = active.title;
+      levelEl.textContent = active.level;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === active.steps.length - 1;
+      renderList();
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (intervalId !== null) {
+        stopTimer();
+        playBtn.textContent = 'Resume';
+        return;
+      }
+      if (remaining <= 0 && idx === active.steps.length - 1) {
+        idx = 0;
+        remaining = active.steps[0].seconds;
+        renderStep();
+      }
+      playBtn.textContent = 'Pause';
+      beep(440);
+      intervalId = window.setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          if (idx < active.steps.length - 1) {
+            idx += 1;
+            remaining = active.steps[idx].seconds;
+            beep(587);
+          } else {
+            remaining = 0;
+            beep(660);
+            stopTimer();
+            cueEl.textContent = 'Routine complete! Check off your day in the 4-Week Plan below.';
+          }
+        }
+        renderStep();
+      }, 1000);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (idx > 0) {
+        idx -= 1;
+        remaining = active.steps[idx].seconds;
+        renderStep();
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (idx < active.steps.length - 1) {
+        idx += 1;
+        remaining = active.steps[idx].seconds;
+        renderStep();
+      }
+    });
+    resetBtn.addEventListener('click', () => {
+      stopTimer();
+      idx = 0;
+      remaining = active.steps[0].seconds;
+      renderStep();
+    });
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundBtn.textContent = soundOn ? 'Chime: On' : 'Chime: Off';
+      if (soundOn) beep(440);
+    });
+
+    function selectRoutineById(id: string) {
+      const found = routines.find((r) => r.id === id);
+      if (!found) return;
+      stopTimer();
+      active = found;
+      idx = 0;
+      remaining = active.steps[0].seconds;
+      runner!.querySelectorAll<HTMLButtonElement>('[data-select-routine]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.selectRoutine === id));
+      });
+      renderStep();
+    }
+
+    runner.querySelectorAll<HTMLButtonElement>('[data-select-routine]').forEach((b) => {
+      b.addEventListener('click', () => selectRoutineById(b.dataset.selectRoutine!));
+    });
+
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && routines.some((r) => r.id === hashId)) {
+      selectRoutineById(hashId);
+    } else {
+      renderStep();
+    }
+  }
+</script>

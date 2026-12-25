@@ -1,0 +1,37 @@
+---
+import SectionIcon from '../ui/SectionIcon.astro';
+import { SITE_META, VITALS_TRACKS } from '../../data/siteMeta';
+
+const year = new Date().getFullYear();
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const linkClass =
+  'inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-[var(--accent)]';
+---
+
+<footer class="mt-20 border-t border-[var(--border)] bg-[var(--surface-muted)]/50">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="font-display text-lg font-semibold text-[var(--text)]">
+          {SITE_META.brand} · {SITE_META.tagline}
+        </p>
+        <p class="mt-1 max-w-xl text-xs leading-relaxed text-[var(--text-muted)]">
+          Educational fitness &amp; breathing guide built for clarity and zero-equipment self-practice. Stop immediately on sharp joint pain, dizziness, or chest discomfort, and consult a healthcare professional for medical conditions.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1 text-sm text-[var(--text-muted)]">
+        {VITALS_TRACKS.map((track) => (
+          <a href={`${baseUrl}${track.route}`} class={linkClass}>
+            <SectionIcon name={track.icon} class="h-4 w-4 shrink-0" />
+            <span>{track.label}</span>
+          </a>
+        ))}
+        <span class="pl-2 text-xs text-[var(--text-muted)]">© {year} {SITE_META.owner}</span>
+      </div>
+    </div>
+  </div>
+</footer>

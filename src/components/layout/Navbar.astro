@@ -1,0 +1,268 @@
+---
+import VitalsCrest from '../ui/VitalsCrest.astro';
+import SectionIcon from '../ui/SectionIcon.astro';
+import { SITE_META, VITALS_TRACKS } from '../../data/siteMeta';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const pathname = Astro.url.pathname;
+
+const isActive = (route: string) => {
+  const target = `${baseUrl}${route}`;
+  return pathname === target || pathname.startsWith(`${target}/`);
+};
+const isHome = pathname === baseUrl || pathname === baseUrl.slice(0, -1);
+
+const modeOptions = [
+  { id: 'comfort', label: 'Soft Eye', hint: 'Warm matte' },
+  { id: 'light', label: 'Light', hint: 'Crisp day' },
+  { id: 'dark', label: 'Dark', hint: 'Low glare' },
+] as const;
+
+const styleOptions = [
+  { id: 'botanical', label: 'Botanical', desc: 'Sage & Forest · Dot-Grid', swatches: ['#f1f3ee', '#2f6f55', '#111714'] },
+  { id: 'terracotta', label: 'Studio Clay', desc: 'Warm Linen & Amber · Horizon', swatches: ['#f4efe9', '#9c4a2d', '#181310'] },
+  { id: 'slate', label: 'Form Lab', desc: 'Mineral Slate & Teal · Ripples', swatches: ['#edf1f4', '#0f766e', '#0e161d'] },
+] as const;
+
+const ambientOptions = [
+  { id: 'auto', label: 'Theme Default', hint: 'Auto-paired calm backdrop' },
+  { id: 'dotgrid', label: 'Dot-Grid', hint: 'Notebook dots & soft wash' },
+  { id: 'horizon', label: 'Soft Horizon', hint: 'Calm warm light & mat lines' },
+  { id: 'ripples', label: 'Breath Ripples', hint: 'Slow expanding rings' },
+  { id: 'off', label: 'Still Paper', hint: 'Zero motion' },
+] as const;
+---
+
+<header class="site-header sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/88 backdrop-blur-md">
+  <div class="header-inner mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <a
+      href={baseUrl}
+      aria-current={isHome ? 'page' : undefined}
+      class="inline-flex min-h-11 items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--text)]"
+    >
+      <VitalsCrest class="h-8 w-8 shrink-0" />
+      <span>{SITE_META.brand}</span>
+      <span class="hidden rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent)] lg:inline">
+        Zero-Equipment
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+          type="button"
+          popovertarget="vitals-site-menu"
+          popovertargetaction="toggle"
+          aria-controls="vitals-site-menu"
+        >
+          <SectionIcon name="menu" class="h-4 w-4" />
+          <span>Menu</span>
+        </button>
+
+        <ul
+          id="vitals-site-menu"
+          class="site-menu vitals-popover rounded-2xl p-2 shadow-lg"
+          popover="auto"
+        >
+          {VITALS_TRACKS.map((track) => {
+            const active = isActive(track.route);
+            return (
+              <li>
+                <a
+                  href={`${baseUrl}${track.route}`}
+                  aria-current={active ? 'page' : undefined}
+                  class={`flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  <SectionIcon name={track.icon} class="h-4 w-4 shrink-0" />
+                  <span>{track.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <!-- Dual-Axis Appearance Switcher Popover -->
+      <button
+        type="button"
+        popovertarget="vitals-theme-popover"
+        popovertargetaction="toggle"
+        aria-label="Appearance settings"
+        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+      >
+        <SectionIcon name="palette" class="h-4 w-4" />
+        <span class="hidden sm:inline">Theme</span>
+      </button>
+
+      <div
+        id="vitals-theme-popover"
+        popover="auto"
+        class="vitals-popover fixed inset-auto right-4 top-18 w-80 max-w-[calc(100dvw-2rem)] rounded-2xl p-4 shadow-xl"
+      >
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">Appearance</p>
+          <span class="text-[11px] text-[var(--text-muted)]">Saved automatically</span>
+        </div>
+
+        <div class="mt-3.5">
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Reading Mode</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            {modeOptions.map((m) => (
+              <button
+                type="button"
+                data-set-mode={m.id}
+                class="appearance-opt rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-center transition-colors hover:border-[var(--accent)]"
+              >
+                <span class="block text-xs font-semibold text-[var(--text)]">{m.label}</span>
+                <span class="block text-[10px] text-[var(--text-muted)]">{m.hint}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Practice Theme</p>
+          <div class="space-y-1.5">
+            {styleOptions.map((s) => (
+              <button
+                type="button"
+                data-set-style={s.id}
+                class="appearance-opt flex w-full items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-left transition-colors hover:border-[var(--accent)]"
+              >
+                <div>
+                  <span class="block text-xs font-semibold text-[var(--text)]">{s.label}</span>
+                  <span class="block text-[10px] text-[var(--text-muted)]">{s.desc}</span>
+                </div>
+                <span class="flex items-center gap-1" aria-hidden="true">
+                  {s.swatches.map((hex) => (
+                    <span class="h-3.5 w-3.5 rounded-full border border-black/15" style={`background:${hex}`}></span>
+                  ))}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Backdrop</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            {ambientOptions.map((a) => (
+              <button
+                type="button"
+                data-set-ambient={a.id}
+                class="appearance-opt rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-left transition-colors hover:border-[var(--accent)]"
+              >
+                <span class="block text-[11px] font-semibold text-[var(--text)]">{a.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .appearance-opt[aria-pressed="true"] {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = document.getElementById('vitals-site-menu');
+
+  let lastCollapsedWidth = 0;
+
+  function syncNavLayout() {
+    if (!header || !inner || !menu) return;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring');
+    header.classList.add('is-wide');
+    const fits = inner.scrollWidth <= inner.clientWidth;
+
+    if (fits) {
+      menu.removeAttribute('popover');
+      lastCollapsedWidth = 0;
+    } else {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      lastCollapsedWidth = header.clientWidth;
+      if (wasOpen && typeof menu.showPopover === 'function') {
+        try { menu.showPopover(); } catch {}
+      }
+    }
+
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  }
+
+  if (header && inner) {
+    syncNavLayout();
+    const ro = new ResizeObserver(() => {
+      const isWide = header.classList.contains('is-wide');
+      if (isWide || header.clientWidth > lastCollapsedWidth) {
+        syncNavLayout();
+      }
+    });
+    ro.observe(header);
+  }
+
+  // Appearance switcher state
+  const root = document.documentElement;
+  const KEY_MODE = 'vitals-mode';
+  const KEY_STYLE = 'vitals-style';
+  const KEY_AMBIENT = 'vitals-ambient';
+
+  function refreshPressed() {
+    const mode = root.dataset.mode ?? 'comfort';
+    const style = root.dataset.style ?? 'botanical';
+    const ambient = root.dataset.ambient ?? 'auto';
+    document.querySelectorAll<HTMLButtonElement>('[data-set-mode]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setMode === mode));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-set-style]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setStyle === style));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-set-ambient]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setAmbient === ambient));
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.setMode!;
+      root.dataset.mode = v;
+      try { localStorage.setItem(KEY_MODE, v); } catch {}
+      refreshPressed();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-style]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.setStyle!;
+      root.dataset.style = v;
+      try { localStorage.setItem(KEY_STYLE, v); } catch {}
+      refreshPressed();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-ambient]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.setAmbient!;
+      root.dataset.ambient = v;
+      try { localStorage.setItem(KEY_AMBIENT, v); } catch {}
+      refreshPressed();
+    });
+  });
+
+  refreshPressed();
+</script>

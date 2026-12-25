@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import RoutineRunner from '../../components/interactive/RoutineRunner.astro';
+import { FOUR_WEEK_PLAN } from '../../data/routines';
+---
+
+<BaseLayout
+  title="Daily Routines & 4-Week Plan — My Vitals"
+  description="Timed zero-equipment yoga, calisthenics, and breathing sessions with an interactive 28-day habit tracker saved locally."
+>
+  <section class="border-b border-[var(--border)] bg-[var(--bg)]/55 py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <Badge variant="accent">Actionable · Zero Guesswork</Badge>
+        <h1 class="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+          Daily Routines &amp; 4-Week Plan
+        </h1>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+          Stop wondering what to practice today. Pick a ready-made session below, press Start, and tick off each day of your 28-day foundation block.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Guided Runner -->
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <RoutineRunner />
+    </div>
+  </section>
+
+  <!-- 4-Week Checkable Foundations Plan -->
+  <section id="plan" class="scroll-mt-20 border-t border-[var(--border)] py-12" data-four-week-plan>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Progress Tracker</p>
+          <h2 class="mt-1 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
+            28-Day Foundations Plan
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+            Saved directly in your browser (no login required). Miss a day? Pick up right where you left off.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Completed</p>
+            <p class="font-display text-xl font-bold tabular-nums text-[var(--text)]">
+              <span data-plan-count>0</span> / 28
+            </p>
+          </div>
+          <div class="w-24 overflow-hidden rounded-full bg-[var(--surface-muted)] h-2.5">
+            <div data-plan-bar class="h-full bg-[var(--accent)] transition-[width] duration-300" style="width: 0%"></div>
+          </div>
+          <button
+            type="button"
+            data-plan-clear
+            class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)] hover:border-[var(--trap)] hover:text-[var(--trap)]"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        {FOUR_WEEK_PLAN.map((wk) => (
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-[var(--text)]">{wk.theme}</h3>
+              <p class="text-xs text-[var(--text-muted)]">{wk.note}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {wk.days.map((d) => (
+                <button
+                  type="button"
+                  data-plan-day={d.day}
+                  aria-pressed="false"
+                  class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-left transition-all hover:border-[var(--accent)] aria-pressed:border-[var(--good)] aria-pressed:bg-[var(--good-soft)]"
+                >
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-mono text-[11px] font-bold text-[var(--accent)]">{d.label}</span>
+                    <span class="font-mono text-[10px] text-[var(--text-muted)]">{d.duration}</span>
+                  </div>
+                  <p class="mt-2 text-xs font-semibold leading-snug text-[var(--text)]">{d.title}</p>
+                  <span class="mt-2 block text-[10px] font-semibold text-[var(--text-muted)] group-aria-pressed:text-[var(--good)]" data-day-status>
+                    Tap to check
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'vitals-28day-plan';
+    let done: Record<string, boolean> = {};
+    try { done = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch {}
+
+    const countEl = document.querySelector<HTMLElement>('[data-plan-count]');
+    const barEl = document.querySelector<HTMLElement>('[data-plan-bar]');
+    const dayBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-plan-day]'));
+
+    function render() {
+      let count = 0;
+      dayBtns.forEach((btn) => {
+        const id = btn.dataset.planDay!;
+        const isOn = Boolean(done[id]);
+        if (isOn) count++;
+        btn.setAttribute('aria-pressed', String(isOn));
+        const st = btn.querySelector<HTMLElement>('[data-day-status]');
+        if (st) st.textContent = isOn ? '✓ Done' : 'Tap to check';
+      });
+      if (countEl) countEl.textContent = String(count);
+      if (barEl) barEl.style.width = `${Math.round((count / 28) * 100)}%`;
+    }
+
+    dayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.planDay!;
+        done[id] = !done[id];
+        if (!done[id]) delete done[id];
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {}
+        render();
+      });
+    });
+
+    document.querySelector('[data-plan-clear]')?.addEventListener('click', () => {
+      done = {};
+      try { localStorage.removeItem(KEY); } catch {}
+      render();
+    });
+
+    render();
+  </script>
+</BaseLayout>

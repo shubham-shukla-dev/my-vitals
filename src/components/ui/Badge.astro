@@ -1,0 +1,21 @@
+---
+interface Props {
+  variant?: 'accent' | 'accent2' | 'outline' | 'hint' | 'trap' | 'good';
+  class?: string;
+}
+
+const { variant = 'accent', class: className = '' } = Astro.props;
+
+const styles: Record<NonNullable<Props['variant']>, string> = {
+  accent: 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/20',
+  accent2: 'bg-[var(--accent-2-soft)] text-[var(--accent-2)] border border-[var(--accent-2)]/20',
+  outline: 'bg-transparent text-[var(--text-muted)] border border-[var(--border)]',
+  hint: 'bg-[var(--hint-soft)] text-[var(--hint)] border border-[var(--hint)]/25',
+  trap: 'bg-[var(--trap-soft)] text-[var(--trap)] border border-[var(--trap)]/25',
+  good: 'bg-[var(--good-soft)] text-[var(--good)] border border-[var(--good)]/25',
+};
+---
+
+<span class={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${styles[variant]} ${className}`}>
+  <slot />
+</span>

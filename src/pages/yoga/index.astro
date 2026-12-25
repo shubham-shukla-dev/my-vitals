@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import PoseDiagram from '../../components/ui/PoseDiagram.astro';
+import InteractiveBook from '../../components/sections/InteractiveBook.astro';
+import { YOGA_POSES, YOGA_FLOWS, YOGA_BOOK_CHAPTERS } from '../../data/yoga';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as const;
+---
+
+<BaseLayout
+  title="Yoga Mechanics & Mobility — My Vitals"
+  description="Clear biomechanical cues, visual SVG diagrams, common alignment traps, and practical home yoga flows."
+>
+  <section class="border-b border-[var(--border)] bg-[var(--bg)]/55 py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <Badge variant="accent">Asana Mechanics · Zero Equipment</Badge>
+          <h1 class="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+            Yoga Pose &amp; Mobility Atlas
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+            Every pose broken down cleanly: where joints stack, where you should feel it, what mistakes hurt beginners, and how to modify with a towel or wall.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#poses" class="rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:opacity-90">
+            12 Core Poses
+          </a>
+          <a href="#flows" class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]">
+            4 Home Flows
+          </a>
+          <a href="#yoga-manual" class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]">
+            Read Manual
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Pose Visual Atlas -->
+  <section id="poses" class="scroll-mt-20 py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Visual Reference</p>
+          <h2 class="mt-1 font-display text-2xl font-bold text-[var(--text)]">Foundational Poses</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter yoga poses by category" data-pose-filters>
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter-pose={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-pose-grid>
+        {YOGA_POSES.map((pose) => (
+          <article
+            class="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--accent)]/60"
+            data-pose-card
+            data-category={pose.category}
+          >
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl font-bold text-[var(--text)]">{pose.name}</h3>
+                <p class="text-xs italic text-[var(--text-muted)]">{pose.sanskrit}</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <Badge variant="accent">{pose.category}</Badge>
+                <Badge variant="outline">{pose.hold}</Badge>
+              </div>
+            </div>
+
+            <!-- Diagram + Target Area -->
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
+              <div class="rounded-xl border border-[var(--border)]/70 bg-[var(--bg)] p-2 sm:col-span-5">
+                <PoseDiagram pose={pose.diagram} class="mx-auto h-32 w-full" label={`${pose.name} alignment diagram`} />
+              </div>
+              <div class="flex flex-col justify-between gap-2 sm:col-span-7">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">Target Area</p>
+                  <div class="mt-1 flex flex-wrap gap-1.5">
+                    {pose.targetArea.map((t) => (
+                      <span class="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text)]">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[var(--accent-soft)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text)]">
+                  <strong class="text-[var(--accent)]">Breath:</strong> {pose.breathCue}
+                </div>
+              </div>
+            </div>
+
+            <!-- Setup Cues -->
+            <div class="mt-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Exact Setup Cues</p>
+              <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--text)]">
+                {pose.setupCues.map((c, idx) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 font-mono font-bold text-[var(--accent)]">{idx + 1}.</span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <!-- Feel It Here -->
+            <p class="mt-3 rounded-xl border border-[var(--good)]/25 bg-[var(--good-soft)]/50 px-3 py-2 text-xs leading-relaxed text-[var(--text)]">
+              <strong class="text-[var(--good)]">Should feel:</strong> {pose.feelItHere}
+            </p>
+
+            <!-- Collapsible Fixes & Scaling (Accordion) -->
+            <div class="vitals-accordion mt-3 space-y-2 border-t border-[var(--border)]/70 pt-3">
+              <details class="rounded-xl border border-[var(--trap)]/25 bg-[var(--trap-soft)]/45 px-3 py-2">
+                <summary class="text-xs font-semibold text-[var(--trap)]">
+                  Common Traps &amp; Instant Fixes ({pose.commonTraps.length})
+                </summary>
+                <div class="mt-2 space-y-2 text-xs text-[var(--text)]">
+                  {pose.commonTraps.map((t) => (
+                    <div class="rounded-lg bg-[var(--surface)]/80 p-2">
+                      <p><strong class="text-[var(--trap)]">Trap:</strong> {t.mistake}</p>
+                      <p class="mt-0.5"><strong class="text-[var(--good)]">Fix:</strong> {t.fix}</p>
+                    </div>
+                  ))}
+                </div>
+              </details>
+
+              <details class="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-2">
+                <summary class="text-xs font-semibold text-[var(--text)]">
+                  Easier Modification &amp; Next Progression
+                </summary>
+                <div class="mt-2 space-y-1.5 text-xs text-[var(--text-muted)]">
+                  <p><strong class="text-[var(--text)]">Easier:</strong> {pose.regression}</p>
+                  <p><strong class="text-[var(--text)]">Harder:</strong> {pose.progression}</p>
+                  <p class="pt-1 text-[11px] italic">Ref: {pose.sourceRef}</p>
+                </div>
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ready-to-Use Flows -->
+  <section id="flows" class="scroll-mt-20 border-t border-[var(--border)] py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="Sequences"
+        title="4 Practical Home Flows"
+        subtitle="Plug-and-play combinations tailored for real life — desk stiffness, morning wake-ups, tight hips, and sleep."
+      />
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {YOGA_FLOWS.map((flow) => (
+          <article class="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-[var(--text)]">{flow.title}</h3>
+              <Badge variant="accent2" class="font-mono">{flow.duration}</Badge>
+            </div>
+            <p class="mt-1 text-xs text-[var(--text-muted)]">{flow.focus}</p>
+            <ol class="mt-4 space-y-2 text-xs">
+              {flow.steps.map((s) => (
+                <li class="flex items-start justify-between gap-3 rounded-lg border border-[var(--border)]/70 bg-[var(--bg)]/70 px-3 py-2">
+                  <div>
+                    <p class="font-semibold text-[var(--text)]">{s.pose}</p>
+                    <p class="text-[var(--text-muted)]">{s.cue}</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-[11px] font-semibold text-[var(--accent)]">{s.time}</span>
+                </li>
+              ))}
+            </ol>
+            <a href={`${baseUrl}routines`} class="mt-4 text-xs font-semibold text-[var(--accent)] hover:underline">
+              Launch with live timer on Routines →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Yoga Manual (my-wiki signature Kindle Book) -->
+  <InteractiveBook
+    id="yoga-manual"
+    sectionId="yoga-manual"
+    eyebrow="Interactive Yoga Manual · 4 Chapters"
+    title="How Yoga Actually Works (Zero Fluff)"
+    chapters={YOGA_BOOK_CHAPTERS}
+  />
+
+  <script>
+    const filterGroup = document.querySelector('[data-pose-filters]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-pose-card]'));
+    filterGroup?.querySelectorAll<HTMLButtonElement>('[data-filter-pose]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filterPose!;
+        filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter-pose]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        cards.forEach((card) => {
+          card.hidden = cat !== 'All' && card.dataset.category !== cat;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

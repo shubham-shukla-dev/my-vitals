@@ -1,0 +1,580 @@
+import type { BookChapter } from './yoga';
+
+export type CalisthenicsDiagramId =
+  | 'wall-pushup'
+  | 'pushup'
+  | 'diamond-pushup'
+  | 'pike-pushup'
+  | 'prone-ytw'
+  | 'snow-angel'
+  | 'squat'
+  | 'split-squat'
+  | 'pistol'
+  | 'dead-bug'
+  | 'hollow-body'
+  | 'leg-raise'
+  | 'bird-dog'
+  | 'bridge'
+  | 'plank';
+
+export interface ProgressionLevel {
+  level: number;
+  name: string;
+  difficulty: 'Beginner' | 'Novice' | 'Intermediate' | 'Advanced';
+  diagram: CalisthenicsDiagramId;
+  target: string;
+  levelUpGate: string;
+  tempo: string;
+  setup: string;
+  cues: string[];
+  trap: string;
+  fix: string;
+}
+
+export interface CalisthenicsLadder {
+  id: 'push-h' | 'push-v' | 'pull-back' | 'legs' | 'core' | 'spine';
+  title: string;
+  shortTitle: string;
+  pattern: string;
+  muscles: string;
+  zeroGearNote: string;
+  sourceRef: string;
+  levels: ProgressionLevel[];
+}
+
+export const CALISTHENICS_LADDERS: CalisthenicsLadder[] = [
+  {
+    id: 'push-h',
+    title: 'Horizontal Push',
+    shortTitle: 'Push-Ups',
+    pattern: 'Press chest forward from wall/floor',
+    muscles: 'Chest · Front Delts · Triceps · Core',
+    zeroGearNote: 'Wall + floor only. Adjust torso angle to scale resistance infinitely.',
+    sourceRef: 'Convict Conditioning · Overcoming Gravity · Hybrid Calisthenics',
+    levels: [
+      {
+        level: 1,
+        name: 'Wall Push-Up',
+        difficulty: 'Beginner',
+        diagram: 'wall-pushup',
+        target: '3 × 15 reps',
+        levelUpGate: '3 × 25 crisp reps (2s down, pause 1s, 1s up)',
+        tempo: '2-1-1-0',
+        setup: 'Stand arm’s length from a wall, feet hip-width, hands chest height slightly wider than shoulders.',
+        cues: ['Keep body one rigid plank from head to heels.', 'Elbows angle ~45° down from shoulders (arrow shape, not T-shape).', 'Lightly tap forehead/nose toward wall, press smoothly away.'],
+        trap: 'Hips sagging forward toward wall',
+        fix: 'Squeeze glutes and lightly tuck belt buckle up toward ribs.',
+      },
+      {
+        level: 2,
+        name: 'Incline Push-Up (Table / Counter / Couch)',
+        difficulty: 'Beginner',
+        diagram: 'wall-pushup',
+        target: '3 × 10 reps',
+        levelUpGate: '3 × 15 clean reps with chest touching edge',
+        tempo: '2-1-1-0',
+        setup: 'Hands on sturdy elevated surface (lower height = harder). Walk feet back until body is straight.',
+        cues: ['Grip the edge actively; shoulders pulled down away from ears.', 'Lower chest straight to the edge (not neck).', 'Press to full straight arms and push upper back gently upward at top.'],
+        trap: 'Elbows flaring wide at 90°',
+        fix: 'Rotate elbow pits slightly forward and keep elbows ~45° from ribs.',
+      },
+      {
+        level: 3,
+        name: 'Knee Push-Up (Strict Hollow)',
+        difficulty: 'Novice',
+        diagram: 'pushup',
+        target: '3 × 10 reps',
+        levelUpGate: '3 × 15 chest-to-floor reps without hips piking',
+        tempo: '2-1-1-0',
+        setup: 'Pad knees with a towel. Walk hands slightly forward so body forms a straight line from *knees through hips to head*.',
+        cues: ['Maintain straight hip line — do NOT keep butt sticking back over knees.', 'Chest lowers between hands, nose hovers ahead of fingertips.', 'Full push to top with active shoulder blades.'],
+        trap: 'Hips folded at 90° (glutes behind knees)',
+        fix: 'Shift shoulders forward over wrists and lock glutes tight before descending.',
+      },
+      {
+        level: 4,
+        name: 'Standard Floor Push-Up',
+        difficulty: 'Novice',
+        diagram: 'pushup',
+        target: '3 × 8 reps',
+        levelUpGate: '3 × 15 full-range chest-to-floor reps',
+        tempo: '2-1-1-1',
+        setup: 'Hands shoulder-width or slightly wider, feet together or hip-width, entire body locked rigid.',
+        cues: ['Screw palms outward into floor (creates shoulder torque/stability).', 'Lower smoothly until chest lightly grazes mat — head neutral, don’t drop chin.', 'Finish every rep by slightly rounding upper back (protraction) for serratus strength.'],
+        trap: 'Half-reps & dropping belly first (“worming”)',
+        fix: 'Lower tempo to 3 seconds down; chest and hips must leave the floor at the *same* instant.',
+      },
+      {
+        level: 5,
+        name: 'Diamond (Close-Grip) Push-Up',
+        difficulty: 'Intermediate',
+        diagram: 'diamond-pushup',
+        target: '3 × 6 reps',
+        levelUpGate: '3 × 12 strict reps with elbows hugging ribs',
+        tempo: '2-1-1-0',
+        setup: 'Hands close under mid-chest (thumbs/index close or forming a loose triangle — slightly apart if wrists complain).',
+        cues: ['Keep forearms vertical and elbows sweeping close past ribs.', 'Touch sternum toward hands.', 'Great progression for massive triceps and lockout strength.'],
+        trap: 'Wrist pinching from tight hand triangle',
+        fix: 'Keep hands 2–4 inches apart (narrow push-up) instead of forcing thumbs to touch.',
+      },
+      {
+        level: 6,
+        name: 'Decline / Archer Push-Up',
+        difficulty: 'Advanced',
+        diagram: 'pushup',
+        target: '3 × 6 reps / side (Archer)',
+        levelUpGate: '3 × 10 clean Archer reps each side',
+        tempo: '3-1-1-0',
+        setup: 'Take hands wide (~1.5× shoulder width). Bend one elbow to lower chest over that hand while the opposite arm stays nearly straight.',
+        cues: ['Keep hips level — don’t rotate torso toward the straight arm.', 'Shift 75–85% of body weight onto the working arm.', 'Builds direct strength toward the one-arm push-up.'],
+        trap: 'Rushing side-to-side with momentum',
+        fix: 'Pause 1 full second hovering above the working hand every rep.',
+      },
+    ],
+  },
+  {
+    id: 'push-v',
+    title: 'Vertical Push',
+    shortTitle: 'Shoulders',
+    pattern: 'Press overhead toward floor/wall',
+    muscles: 'Anterior & Lateral Delts · Triceps · Upper Traps',
+    zeroGearNote: 'Floor + blank wall only — zero dumbbells required.',
+    sourceRef: 'Overcoming Gravity · Convict Conditioning',
+    levels: [
+      {
+        level: 1,
+        name: 'Bear / Pike Shoulder Hold',
+        difficulty: 'Beginner',
+        diagram: 'pike-pushup',
+        target: '3 × 20s hold',
+        levelUpGate: '3 × 40s strong overhead hold',
+        tempo: 'Static',
+        setup: 'From Downward Dog shape, step feet closer until hips stack higher. Keep knees bent slightly if hamstrings are tight.',
+        cues: ['Push floor away vigorously so shoulders elevate gently toward ears (active overhead support).', 'Keep ribs tucked — avoid extreme sway-back.', 'Gaze back between feet.'],
+        trap: 'Passive sinking into shoulder sockets',
+        fix: 'Actively press palms away from the floor to lengthen through armpits.',
+      },
+      {
+        level: 2,
+        name: 'Pike Push-Up (Bent-Knee)',
+        difficulty: 'Novice',
+        diagram: 'pike-pushup',
+        target: '3 × 6 reps',
+        levelUpGate: '3 × 12 smooth tripod reps',
+        tempo: '3-1-1-0',
+        setup: 'Inverted V shape on floor. Hands shoulder-width apart.',
+        cues: ['CRITICAL: Lower your HEAD *forward* ahead of fingertips (forming a triangle with your hands), NOT straight down between hands!', 'Keep elbows tucked slightly inward (~45°), never flared straight sideways.', 'Push back and slightly *up-and-back* to finish with ears aligned between biceps.'],
+        trap: 'Lowering head straight between hands (no shoulder travel)',
+        fix: 'Place a small towel 8 inches ahead of your hands — tap your hairline softly to the towel every rep.',
+      },
+      {
+        level: 3,
+        name: 'Elevated Pike Push-Up',
+        difficulty: 'Intermediate',
+        diagram: 'pike-pushup',
+        target: '3 × 6 reps',
+        levelUpGate: '3 × 10 strict reps',
+        tempo: '3-1-1-0',
+        setup: 'Rest balls of feet on a sturdy chair, bed edge, or sofa so torso becomes nearly vertical.',
+        cues: ['Walk hands close enough that hips sit directly above wrists.', 'Slow 3-second lowering onto top of forehead ahead of hands.', 'Control every inch — zero neck crashing.'],
+        trap: 'Arching lower back out under fatigue',
+        fix: 'Lower height of feet immediately and keep ribs knit tight.',
+      },
+      {
+        level: 4,
+        name: 'Chest-to-Wall Handstand Hold',
+        difficulty: 'Intermediate',
+        diagram: 'wall-pushup',
+        target: '3 × 20s hold',
+        levelUpGate: '3 × 45s hollow alignment hold',
+        tempo: 'Static',
+        setup: 'Start in push-up facing away from wall, walk feet up wall backward slowly until body is straight (only go as close as comfortable!).',
+        cues: ['Keep palms 6–12 inches from wall (closer = straighter).', 'Squeeze glutes + point toes + push floor tall through shoulders.', 'Bail safely: walk one hand out to the side and cartwheel down cleanly.'],
+        trap: 'Banana-back arch toward the wall',
+        fix: 'Step hands 3 inches further from wall and press gently into lower abs.',
+      },
+    ],
+  },
+  {
+    id: 'pull-back',
+    title: 'Zero-Gear Back & Posture',
+    shortTitle: 'Upper Back',
+    pattern: 'Retract, depress & externally rotate shoulder blades',
+    muscles: 'Rear Delts · Rhomboids · Mid/Lower Traps · Erectors',
+    zeroGearNote: 'Honest biomechanics note: without a pull-up bar, rings, or table row, gravity doesn’t resist vertical pulling. These floor drills hit your *postural upper back, rear delts, and spinal extensors* hard — zero gear needed. Whenever you want max lat/bicep growth, a single sturdy park bar or doorway row unlocks vertical pulling.',
+    sourceRef: 'You Are Your Own Gym · Science of Yoga',
+    levels: [
+      {
+        level: 1,
+        name: 'Prone Y–T–W Raises',
+        difficulty: 'Beginner',
+        diagram: 'prone-ytw',
+        target: '2 × 8 reps each letter',
+        levelUpGate: '3 × 12 reps holding each top rep 2 full seconds',
+        tempo: '1-2-2-0',
+        setup: 'Lie face down, forehead resting lightly on a folded towel so neck stays neutral.',
+        cues: ['Thumbs point UP toward the ceiling on every letter.', 'Y (arms 45° overhead): lift 2–4 inches with lower traps.', 'T (arms straight sideways): squeeze shoulder blades together.', 'W (elbows bent pulling down toward hips): maximum external rotation.'],
+        trap: 'Shrugging shoulders up toward ears & straining neck',
+        fix: 'Keep forehead glued to towel and slide shoulder blades *down* toward back pockets before lifting.',
+      },
+      {
+        level: 2,
+        name: 'Reverse Snow Angels',
+        difficulty: 'Novice',
+        diagram: 'snow-angel',
+        target: '3 × 8 slow sweeps',
+        levelUpGate: '3 × 12 hovering sweeps with zero floor touch',
+        tempo: 'Slow continuous',
+        setup: 'Lie face down, arms extended overhead with palms facing down, forehead resting off floor 1 inch (tucked chin).',
+        cues: ['Hover hands 2 inches above the mat the ENTIRE time.', 'Sweep wide arc overhead → out to sides → rotate palms up near hips.', 'Squeeze shoulder blades hard at the bottom, reverse slowly overhead.'],
+        trap: 'Letting hands graze floor or arching lower back',
+        fix: 'Lightly press pubic bone into floor and move half as fast — burns in 30 seconds.',
+      },
+      {
+        level: 3,
+        name: 'Floor Towel / Sliding Isometric Pull',
+        difficulty: 'Novice',
+        diagram: 'prone-ytw',
+        target: '3 × 20s isometric hold',
+        levelUpGate: '3 × 40s controlled rows (on socks + smooth floor)',
+        tempo: 'Slow pull',
+        setup: 'Lie face down on a smooth floor (tile/wood) with hands flat/fists planted ahead, OR grip a rolled bath towel stretched taut between both hands.',
+        cues: ['Towel option: pull towel HARD apart outward while pulling elbows down into back pockets in W-shape for 10–20s.', 'Smooth floor option: dig palms down and *pull your torso forward* across the floor using lats and rear delts (prone lat pull-in).', 'Exhale on every pull; keep neck neutral.'],
+        trap: 'Passive holding with zero muscular tension',
+        fix: 'Pretend you are trying to snap the towel in half while dragging elbows toward hips.',
+      },
+      {
+        level: 4,
+        name: 'Prone Cobra & Superman Pulses',
+        difficulty: 'Intermediate',
+        diagram: 'snow-angel',
+        target: '3 × 30s hold or 15 pulses',
+        levelUpGate: '3 × 60s crisp active hold',
+        tempo: '2-2-2-0',
+        setup: 'Lie face down, toes grounded or softly lifted, chest hovering 2–4 inches off mat.',
+        cues: ['Rotate thumbs OUTWARD and draw shoulder blades down and back.', 'Focus on lifting *upper chest*, not bending knees.', 'Keeps the entire posterior chain rock-solid opposite push-ups.'],
+        trap: 'Cranking head up looking at the wall',
+        fix: 'Keep eyes straight down at your mat 6 inches ahead of your nose.',
+      },
+    ],
+  },
+  {
+    id: 'legs',
+    title: 'Legs & Glutes',
+    shortTitle: 'Squats',
+    pattern: 'Knee flexion + hip hinge (bilateral → single-leg)',
+    muscles: 'Quads · Glutes · Hamstrings · Adductors · Calves',
+    zeroGearNote: 'Floor + optional chair/wall support for single-leg balance.',
+    sourceRef: 'Convict Conditioning · You Are Your Own Gym',
+    levels: [
+      {
+        level: 1,
+        name: 'Assisted Bodyweight Squat',
+        difficulty: 'Beginner',
+        diagram: 'squat',
+        target: '3 × 12 reps',
+        levelUpGate: '3 × 20 smooth full-depth reps',
+        tempo: '2-1-1-0',
+        setup: 'Stand facing a doorframe or chair back; hold lightly with fingertips for balance.',
+        cues: ['Feet slightly wider than hips, toes turned out 15–30°.', 'Sit hips *between* knees — knees track straight over 2nd–3rd toe.', 'Keep entire foot glued to floor (big toe, pinky toe, heel).'],
+        trap: 'Heels lifting off floor at bottom',
+        fix: 'Place a folded towel under both heels while building ankle mobility over time.',
+      },
+      {
+        level: 2,
+        name: 'Full Bodyweight Squat',
+        difficulty: 'Beginner',
+        diagram: 'squat',
+        target: '3 × 15 reps',
+        levelUpGate: '3 × 30 controlled reps (thighs below parallel)',
+        tempo: '3-1-1-0',
+        setup: 'No support. Arms reach straight forward at bottom for natural counterbalance.',
+        cues: ['Take a small breath and brace abs gently at the top.', 'Descend 3 seconds smoothly until hip crease dips below knees.', 'Drive through mid-foot to stand tall without snapping knees backward.'],
+        trap: 'Knees caving inward (“valgus”) standing up',
+        fix: 'Actively push knees slightly outward throughout both lowering and rising.',
+      },
+      {
+        level: 3,
+        name: 'Split Squat / Reverse Lunge',
+        difficulty: 'Novice',
+        diagram: 'split-squat',
+        target: '3 × 10 reps / leg',
+        levelUpGate: '3 × 15 slow controlled reps / leg',
+        tempo: '2-1-1-0',
+        setup: 'Stand hip-width apart. Step one leg straight back onto ball of foot (like standing on train tracks, NOT a tightrope).',
+        cues: ['Lower back knee softly straight down until it lightly kisses the mat.', 'Front shin stays mostly vertical; 75% of work stays in the front leg.', 'Drive through front whole foot to rise back up.'],
+        trap: 'Wobbling sideways from feet lined up behind each other',
+        fix: 'Widen feet hip-width apart left-to-right for rock-solid base.',
+      },
+      {
+        level: 4,
+        name: 'Single-Leg Glute Bridge',
+        difficulty: 'Novice',
+        diagram: 'bridge',
+        target: '3 × 10 reps / leg',
+        levelUpGate: '3 × 15 level-hip reps / leg',
+        tempo: '2-2-1-0',
+        setup: 'Lie on back, one foot flat close to glute, opposite knee tucked smoothly toward chest.',
+        cues: ['Press working heel down to drive hips up cleanly.', 'Keep pelvis completely horizontal (don’t let lifted hip sag).', 'Pause 2 full seconds squeezing working glute hard.'],
+        trap: 'Cramping hamstring instead of working glute',
+        fix: 'Slide working foot 2 inches *closer* to your glute and press through big toe + heel.',
+      },
+      {
+        level: 5,
+        name: 'Bulgarian (Rear-Foot Elevated) Split Squat',
+        difficulty: 'Intermediate',
+        diagram: 'split-squat',
+        target: '3 × 8 reps / leg',
+        levelUpGate: '3 × 12 slow reps / leg',
+        tempo: '3-1-1-0',
+        setup: 'Rest top of rear foot on sofa/chair edge; front foot 2–3 ft ahead.',
+        cues: ['Lean torso forward ~15–20° to emphasize glute & quad evenly.', 'Drop hips down and slightly back — keep front heel planted.', 'One of the highest-return zero-equipment leg builders on earth.'],
+        trap: 'Too much weight on the back leg / hip flexor pinch',
+        fix: 'Use a slightly lower rear surface and shift focus to driving the *front* foot through the floor.',
+      },
+      {
+        level: 6,
+        name: 'Assisted / Full Pistol Squat',
+        difficulty: 'Advanced',
+        diagram: 'pistol',
+        target: '3 × 5 reps / leg',
+        levelUpGate: '3 × 8 full-depth clean Pistols / leg',
+        tempo: '3-1-1-0',
+        setup: 'Stand on one leg, opposite leg straight out front. Start holding a doorframe lightly or sitting down to a low chair.',
+        cues: ['Reach arms forward for counterbalance as you descend.', 'Control all the way down smoothly (zero crashing!).', 'Requires serious quad strength + ankle dorsiflexion.'],
+        trap: 'Heel popping off ground instantly',
+        fix: 'Practice with a folded towel/book under the standing heel while building ankle range.',
+      },
+    ],
+  },
+  {
+    id: 'core',
+    title: 'Core & Anti-Extension',
+    shortTitle: 'Core',
+    pattern: 'Resist spinal arching while limbs move',
+    muscles: 'Transverse Abs · Rectus Abdominis · Obliques · Hip Flexors',
+    zeroGearNote: 'Pure floor control — zero sit-up neck strain.',
+    sourceRef: 'Overcoming Gravity · Stuart McGill / Convict Conditioning',
+    levels: [
+      {
+        level: 1,
+        name: 'Dead Bug (Slow Cross-Limb)',
+        difficulty: 'Beginner',
+        diagram: 'dead-bug',
+        target: '3 × 8 reps / side',
+        levelUpGate: '3 × 12 reps / side with ZERO low-back arch',
+        tempo: '3-1-2-0',
+        setup: 'Lie on back, arms straight up over shoulders, knees bent 90° stacked over hips.',
+        cues: ['CRITICAL: Press your lower back flat into the floor (no gap big enough for your fingers!).', 'Exhale slowly as opposite arm & leg extend toward floor — stop *before* low back peels up.', 'Return smoothly and switch sides.'],
+        trap: 'Lower back popping off floor & neck straining',
+        fix: 'Only extend leg 45° up in the air (not near floor) until core keeps spine glued down effortlessly.',
+      },
+      {
+        level: 2,
+        name: 'Forearm Plank (Hard-Style)',
+        difficulty: 'Beginner',
+        diagram: 'plank',
+        target: '3 × 25s hold',
+        levelUpGate: '3 × 60s rigid active plank',
+        tempo: 'Static',
+        setup: 'Elbows directly under shoulders, forearms parallel, legs straight.',
+        cues: ['Don’t hang passively! Actively pull elbows toward toes and toes toward elbows (isometric crunch).', 'Squeeze glutes & quads hard; tuck tailbone slightly.', 'If you shake after 20s, you’re finally doing it right!'],
+        trap: 'Holding 3 minutes with sagging hips & zero abs',
+        fix: 'Do 3 intense 30s hard-style planks instead of sloppy long holds.',
+      },
+      {
+        level: 3,
+        name: 'Hollow Body Tuck → Hold',
+        difficulty: 'Novice',
+        diagram: 'hollow-body',
+        target: '3 × 20s hold',
+        levelUpGate: '3 × 45s full straight-leg Hollow Hold',
+        tempo: 'Static',
+        setup: 'Lie on back, tuck ribs to pelvis so lower back glues flat into mat, peel shoulder blades 2 inches off floor.',
+        cues: ['Start knees bent & arms by hips (Tuck).', 'Progress one step at a time: Extend one leg → both legs → arms overhead.', 'Gold-standard gymnastics core tension used in push-ups and handstands.'],
+        trap: 'Lower back arching off floor immediately',
+        fix: 'Instantly bend knees closer to chest or bring arms forward until spine stays completely flat.',
+      },
+      {
+        level: 4,
+        name: 'Strict Lying Leg Raise',
+        difficulty: 'Intermediate',
+        diagram: 'leg-raise',
+        target: '3 × 8 reps',
+        levelUpGate: '3 × 15 slow straight-leg reps',
+        tempo: '2-0-3-1',
+        setup: 'Lie flat on back, hands under tailbone if learning or gripping overhead/beside hips.',
+        cues: ['Keep lower back pressed *down* as legs lower straight toward floor (hover 2 inches — no bouncing!).', 'Exhale smoothly as legs lift to 90°; curl tailbone 1 inch off floor at top.', 'Lowering phase takes 3 full seconds.'],
+        trap: 'Momentum swinging legs up & low back popping on descent',
+        fix: 'Bend knees slightly (90° Bent-Leg Raise) or stop legs 12 inches higher off floor.',
+      },
+    ],
+  },
+  {
+    id: 'spine',
+    title: 'Posterior Chain & Bridge',
+    shortTitle: 'Spine & Glutes',
+    pattern: 'Hip extension + thoracic & spinal mobility',
+    muscles: 'Glutes · Hamstrings · Erectors · Hip Flexors · Shoulders',
+    zeroGearNote: 'Protects lower back and counters hours of desk sitting.',
+    sourceRef: 'Convict Conditioning · Light on Yoga',
+    levels: [
+      {
+        level: 1,
+        name: 'Bird–Dog (3-Second Hold)',
+        difficulty: 'Beginner',
+        diagram: 'bird-dog',
+        target: '3 × 8 reps / side',
+        levelUpGate: '3 × 12 reps / side (balance cup of water on low back)',
+        tempo: '1-3-1-0',
+        setup: 'All fours, wrists under shoulders, knees under hips, spine neutral.',
+        cues: ['Extend opposite arm forward and leg *straight back* (NOT kicked high!).', 'Pretend you are balancing a glass of water flat across your lower back.', 'Make a gentle fist with the reaching hand and drive the heel backward to engage glute.'],
+        trap: 'Kicking back leg high & arching lower back',
+        fix: 'Keep toes pointing straight down and only lift leg to hip height.',
+      },
+      {
+        level: 2,
+        name: 'Short Glute Bridge',
+        difficulty: 'Beginner',
+        diagram: 'bridge',
+        target: '3 × 12 reps',
+        levelUpGate: '3 × 20 reps with 2s top squeeze',
+        tempo: '2-2-2-0',
+        setup: 'Lie on back, knees bent, feet hip-width apart and flat.',
+        cues: ['Tuck tailbone gently FIRST, then drive through heels to lift hips.', 'Stop when knees–hips–shoulders form a straight ramp (don’t hyperextend low back).', 'Squeeze glutes hard at the top for 2 full seconds.'],
+        trap: 'Knees caving or flaring + neck rotation',
+        fix: 'Keep eyes straight up at ceiling and knees strictly parallel.',
+      },
+      {
+        level: 3,
+        name: 'Table Bridge (Reverse Table)',
+        difficulty: 'Novice',
+        diagram: 'bridge',
+        target: '3 × 25s hold',
+        levelUpGate: '3 × 45s crisp elevated hold',
+        tempo: 'Static',
+        setup: 'Sit on floor, knees bent, feet flat, hands planted 6 inches behind hips (fingers pointing toward feet or angled outward for comfy wrists).',
+        cues: ['Drive hips up until torso and thighs form a flat table.', 'Open collarbones wide — incredible chest/shoulder opener for desk workers.', 'Keep chin gently tucked looking slightly up (don’t drop head painfully backward).'],
+        trap: 'Shoulders pinched & sagging hips',
+        fix: 'Angle fingertips outward 45° and push floor tall through palms.',
+      },
+    ],
+  },
+];
+
+export const WEEKLY_SPLIT_ZERO_GEAR = [
+  {
+    day: 'Mon · Wed · Fri',
+    focus: 'Full-Body Calisthenics (20–25 min)',
+    prescription: 'Warm-up (3 min) → Pick your current level from: Horizontal Push (3 sets) + Zero-Gear Back (3 sets) + Legs (3 sets) + Core (2–3 sets) + Spine/Bridge (2 sets). Rest 60–90s between sets.',
+  },
+  {
+    day: 'Tue · Thu · Sat',
+    focus: 'Yoga Mobility + Breathing (15 min)',
+    prescription: '10 min Morning/Desk/Hip Yoga Flow + 5 min Coherent Breathing (5.5s in / 5.5s out) or Nadi Shodhana. Active recovery that accelerates strength gains.',
+  },
+  {
+    day: 'Sunday',
+    focus: 'Rest + Baseline Check',
+    prescription: 'Walk outdoors, optional 8 min Evening Unwind, optional 1-minute BOLT breathing score check. Track any level-ups for next week.',
+  },
+];
+
+export const CALISTHENICS_BOOK_CHAPTERS: BookChapter[] = [
+  {
+    num: '1',
+    title: 'How to Progress Without Weights',
+    meta: '3 min read · Principles',
+    summary: 'In gyms you add 2.5 kg plates. With zero equipment, you overload muscles using *leverage, tempo, pause, and single-limb work*.',
+    keyTakeaways: [
+      'Lower your body slower (3s eccentric) — instant harder workout with zero extra reps.',
+      'Pause 1–2 seconds at the hardest point (bottom of squat/push-up) to kill bounce momentum.',
+      'Shift toward single-limb versions (two legs → split squat → elevated → pistol).',
+    ],
+    sections: [
+      {
+        heading: 'The 4 Zero-Gear Overload Levers',
+        body: 'Pulled directly from Steven Low’s *Overcoming Gravity* and Mark Lauren’s *You Are Your Own Gym*:',
+        bullets: [
+          '1. Leverage angle: Wall push-up → Incline → Floor → Decline.',
+          '2. Volume (reps): Build from 3×6 cleanly up to 3×12–15 before jumping difficulty.',
+          '3. Tempo control: Write it as Down–Pause–Up–Top (e.g., 3-1-1-0 = 3s lower, 1s pause, 1s press).',
+          '4. Single-limb asymmetry: Split load onto one arm (Archer) or one leg (Bulgarian / Pistol).',
+        ],
+        callout: {
+          label: 'Double-Progression Rule',
+          tone: 'accent',
+          text: 'Never jump levels early just because you got bored. Hit the top rep standard with clean slow form on all 3 sets across 2 workouts — *then* level up.',
+        },
+      },
+    ],
+  },
+  {
+    num: '2',
+    title: 'The Honest Truth About Pulling Without a Bar',
+    meta: '2 min read · Biomechanics',
+    summary: 'Many websites lie and claim floor exercises build the same lats as pull-ups. Here is the honest biomechanics and the best zero-gear strategy.',
+    keyTakeaways: [
+      'Zero-equipment floor drills (Y-T-W, Reverse Snow Angels, Towel Pulls) build rear delts, upper traps, rhomboids, and rock-solid posture.',
+      'Gravity acts straight down — so true vertical pulling (lats & biceps) needs a bar, playground frame, or sturdy table row.',
+      'While staying 100% zero-gear, do 2–3 sets of active upper-back work every push session to keep shoulders balanced and healthy.',
+    ],
+    sections: [
+      {
+        heading: 'Why We Pair Floor Back Drills With Every Push Day',
+        body: 'Push-ups train chest and front shoulders heavily. Skipping upper-back work causes rounded shoulders over months. Prone Y-T-W raises, Reverse Snow Angels, and isometric Towel Pull-Aparts directly strengthen the opposing stabilizers with *zero* equipment.',
+        callout: {
+          label: 'Optional Future Upgrade',
+          tone: 'hint',
+          text: 'If you ever visit a park with a waist-high rail or monkey bar, Australian Rows (bodyweight inverted rows) are the single best companion exercise to pair with this platform.',
+        },
+      },
+    ],
+  },
+  {
+    num: '3',
+    title: 'Rest, Effort & Avoiding Soreness Burnout',
+    meta: '3 min read · Programming',
+    summary: 'Train hard enough to adapt, clean enough to repeat 3× every week without getting wrecked or injured.',
+    keyTakeaways: [
+      'Stop most sets with 1–2 crisp reps “left in the tank” (RIR 1–2) — grinding sloppy reps teaches bad form.',
+      'Rest 60–90 seconds between strength sets so your next set stays high quality.',
+      'Warm up wrists, shoulders, and hips for 3 minutes before your first working set.',
+    ],
+    sections: [
+      {
+        heading: 'The 3-Minute Zero-Gear Warm-Up',
+        body: 'Do this right before every calisthenics session:',
+        bullets: [
+          'Wrist circles + gentle tabletop leans (30s) — protects wrists on push-ups & planks.',
+          'Cat–Cow slow waves (45s) — wakes spine and scapulae.',
+          'Arm circles + 5 slow bodyweight squats (45s) — warms knees, hips, and shoulders.',
+          '1 easy set of your Level-1 movement (e.g., 8 wall push-ups) before jumping to working sets.',
+        ],
+      },
+    ],
+  },
+  {
+    num: '4',
+    title: 'Form Checklist (30-Second Self-Audit)',
+    meta: '2 min read · Safety',
+    summary: 'Before starting any set, run through this 4-point mechanical check.',
+    keyTakeaways: [
+      'Ribs down, glutes lightly on = instant protected lower back.',
+      'Elbows ~45° on pushes, never flared violently out at 90°.',
+      'Knees track over 2nd–3rd toe on squats and lunges.',
+      'Exhale smoothly through the hardest part of the rep (never panic-hold breath).',
+    ],
+    sections: [
+      {
+        heading: 'Stop-Signal Rules',
+        body: 'Muscle burn and shaking are productive. These 3 signals mean stop immediately and regress one level:',
+        bullets: [
+          'Sharp, pinching, or clicking pain inside a joint (wrist crease, front shoulder, kneecap, spine).',
+          'Form breaks down so much your hips sag, head juts forward, or knees cave inward.',
+          'Dizziness or holding your breath frantically through reps.',
+        ],
+      },
+    ],
+  },
+];

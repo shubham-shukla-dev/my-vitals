@@ -1,0 +1,29 @@
+---
+// Calm body & breath native ambient backgrounds:
+// - dotgrid: Dot-grid notebook + soft sage/clay breathing wash (Botanical)
+// - horizon: Soft solar sunrise wash + fine horizontal mat lines (Terracotta)
+// - ripples: Slow concentric breath-cadence ripples (Slate)
+// - auto:    Pairs automatically with active Practice Theme
+// - off:     Still Paper (zero motion)
+---
+
+<div class="AmbientCanvas" aria-hidden="true">
+  <div class="AmbientLayer AmbientLayer--dotgrid">
+    <div class="DotGridBase"></div>
+    <div class="DotGridWash DotGridWash--a"></div>
+    <div class="DotGridWash DotGridWash--b"></div>
+  </div>
+
+  <div class="AmbientLayer AmbientLayer--horizon">
+    <div class="HorizonWash"></div>
+    <div class="HorizonLines"></div>
+  </div>
+
+  <div class="AmbientLayer AmbientLayer--ripples">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="RippleSvg">
+      <circle cx="720" cy="440" r="180" fill="none" stroke="var(--accent)" stroke-width="1.2" class="RippleRing" />
+      <circle cx="720" cy="440" r="290" fill="none" stroke="var(--accent)" stroke-width="1" class="RippleRing RippleRing--2" />
+      <circle cx="720" cy="440" r="400" fill="none" stroke="var(--accent)" stroke-width="0.9" class="RippleRing RippleRing--3" />
+    </svg>
+  </div>
+</div>
