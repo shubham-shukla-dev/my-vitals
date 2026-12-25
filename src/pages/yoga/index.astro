@@ -80,6 +80,16 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
                 <p class="text-xs italic text-[var(--text-muted)]">{pose.sanskrit}</p>
               </div>
               <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-listen-card
+                  data-listen-id={`yoga-${pose.id}`}
+                  data-listen-text={`${pose.name}. Hold for ${pose.hold}. Breath cue: ${pose.breathCue} Setup: ${pose.setupCues.join(' ')} You should feel: ${pose.feelItHere} Watch out for: ${pose.commonTraps[0].mistake}. Fix: ${pose.commonTraps[0].fix}`}
+                  aria-pressed="false"
+                  class="inline-flex min-h-7 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
+                >
+                  <span data-listen-label>Listen</span>
+                </button>
                 <Badge variant="accent">{pose.category}</Badge>
                 <Badge variant="outline">{pose.hold}</Badge>
               </div>
@@ -202,6 +212,8 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
   />
 
   <script>
+    import { getActiveToken, speakNow, stopVoice } from '../../lib/voiceCoach';
+
     const filterGroup = document.querySelector('[data-pose-filters]');
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-pose-card]'));
     filterGroup?.querySelectorAll<HTMLButtonElement>('[data-filter-pose]').forEach((btn) => {
@@ -213,6 +225,40 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
         cards.forEach((card) => {
           card.hidden = cat !== 'All' && card.dataset.category !== cat;
         });
+      });
+    });
+
+    // Listen button on each Yoga pose card
+    const listenBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-listen-card]'));
+    function resetListenBtns() {
+      listenBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        const lbl = b.querySelector<HTMLElement>('[data-listen-label]');
+        if (lbl) lbl.textContent = 'Listen';
+      });
+    }
+
+    listenBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const token = btn.dataset.listenId!;
+        if (getActiveToken() === token) {
+          stopVoice();
+          resetListenBtns();
+          return;
+        }
+        resetListenBtns();
+        btn.setAttribute('aria-pressed', 'true');
+        const lbl = btn.querySelector<HTMLElement>('[data-listen-label]');
+        if (lbl) lbl.textContent = 'Stop';
+        const ok = speakNow(btn.dataset.listenText ?? '', {
+          force: true,
+          interrupt: true,
+          token,
+          onEnd: () => {
+            if (getActiveToken() !== token) resetListenBtns();
+          },
+        });
+        if (!ok) resetListenBtns();
       });
     });
   </script>

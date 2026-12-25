@@ -1,6 +1,7 @@
 ---
 import { GUIDED_ROUTINES } from '../../data/routines';
 import Badge from '../ui/Badge.astro';
+import VoiceBar from '../ui/VoiceBar.astro';
 
 const routinesJson = JSON.stringify(GUIDED_ROUTINES);
 ---
@@ -23,14 +24,17 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
         Zero guesswork. Press Play and follow each timed cue sequentially.
       </p>
     </div>
-    <button
-      type="button"
-      data-rt-sound
-      aria-pressed="false"
-      class="inline-flex min-h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]"
-    >
-      Chime: Off
-    </button>
+    <div class="flex flex-wrap items-center gap-2">
+      <VoiceBar id="runner" />
+      <button
+        type="button"
+        data-rt-sound
+        aria-pressed="false"
+        class="inline-flex min-h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]"
+      >
+        Chime: Off
+      </button>
+    </div>
   </div>
 
   <!-- Routine Selector -->
@@ -129,6 +133,8 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
 </section>
 
 <script>
+  import { speakNow, stopVoice } from '../../lib/voiceCoach';
+
   const runner = document.querySelector<HTMLElement>('[data-routine-runner]');
   if (runner) {
     interface Step { name: string; seconds: number; kind: string; cue: string; }
@@ -185,6 +191,12 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
       playBtn.textContent = remaining === 0 && idx === active.steps.length - 1 ? 'Restart' : 'Start';
     }
 
+    function speakCurrentStep(prefix = '') {
+      const step = active.steps[idx];
+      const lead = prefix ? `${prefix}: ` : '';
+      speakNow(`${lead}${step.name}. ${step.cue}`, { interrupt: true });
+    }
+
     function renderList() {
       listEl.innerHTML = active.steps
         .map((s, i) => {
@@ -218,6 +230,7 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
           idx = Number(b.dataset.rtJump ?? 0);
           remaining = active.steps[idx].seconds;
           renderStep();
+          if (intervalId !== null) speakCurrentStep();
         });
       });
     }
@@ -241,6 +254,7 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
     playBtn.addEventListener('click', () => {
       if (intervalId !== null) {
         stopTimer();
+        stopVoice();
         playBtn.textContent = 'Resume';
         return;
       }
@@ -251,18 +265,34 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
       }
       playBtn.textContent = 'Pause';
       beep(440);
+      speakCurrentStep();
       intervalId = window.setInterval(() => {
         remaining -= 1;
+        const stepDur = active.steps[idx].seconds;
+
+        // Smart hands-free milestone cues
+        if (remaining > 0) {
+          if (stepDur >= 45 && remaining === Math.floor(stepDur / 2)) {
+            speakNow('Halfway', { interrupt: false });
+          } else if (stepDur >= 25 && remaining === 10) {
+            speakNow('10 seconds left', { interrupt: true });
+          } else if (remaining <= 3) {
+            speakNow(String(remaining), { interrupt: true, rate: 1.05 });
+          }
+        }
+
         if (remaining <= 0) {
           if (idx < active.steps.length - 1) {
             idx += 1;
             remaining = active.steps[idx].seconds;
             beep(587);
+            speakCurrentStep('Next');
           } else {
             remaining = 0;
             beep(660);
             stopTimer();
             cueEl.textContent = 'Routine complete! Check off your day in the 4-Week Plan below.';
+            speakNow('Routine complete. Great work.', { interrupt: true });
           }
         }
         renderStep();
@@ -274,6 +304,7 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
         idx -= 1;
         remaining = active.steps[idx].seconds;
         renderStep();
+        if (intervalId !== null) speakCurrentStep();
       }
     });
     nextBtn.addEventListener('click', () => {
@@ -281,10 +312,12 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
         idx += 1;
         remaining = active.steps[idx].seconds;
         renderStep();
+        if (intervalId !== null) speakCurrentStep();
       }
     });
     resetBtn.addEventListener('click', () => {
       stopTimer();
+      stopVoice();
       idx = 0;
       remaining = active.steps[0].seconds;
       renderStep();
@@ -300,6 +333,7 @@ const routinesJson = JSON.stringify(GUIDED_ROUTINES);
       const found = routines.find((r) => r.id === id);
       if (!found) return;
       stopTimer();
+      stopVoice();
       active = found;
       idx = 0;
       remaining = active.steps[0].seconds;

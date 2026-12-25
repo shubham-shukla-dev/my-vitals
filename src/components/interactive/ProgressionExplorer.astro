@@ -70,14 +70,26 @@ import Badge from '../ui/Badge.astro';
                       {lvl.name}
                     </h4>
                   </div>
-                  <button
-                    type="button"
-                    data-mark-level={key}
-                    aria-pressed="false"
-                    class="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--good)] aria-pressed:bg-[var(--good-soft)] aria-pressed:text-[var(--good)]"
-                  >
-                    Save Level
-                  </button>
+                  <div class="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-listen-cali
+                      data-listen-id={`cali-${key}`}
+                      data-listen-text={`${lvl.name}. Level ${lvl.level}. Target: ${lvl.target}. Tempo: ${lvl.tempo}. Setup: ${lvl.setup} Form cues: ${lvl.cues.join(' ')} Common trap: ${lvl.trap}. Fix: ${lvl.fix}`}
+                      aria-pressed="false"
+                      class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
+                    >
+                      <span data-listen-label>Listen</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-mark-level={key}
+                      aria-pressed="false"
+                      class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--good)] aria-pressed:bg-[var(--good-soft)] aria-pressed:text-[var(--good)]"
+                    >
+                      Save Level
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Clean Diagram -->
@@ -132,6 +144,8 @@ import Badge from '../ui/Badge.astro';
 </section>
 
 <script>
+  import { getActiveToken, speakNow, stopVoice } from '../../lib/voiceCoach';
+
   const explorer = document.querySelector<HTMLElement>('[data-progression-explorer]');
   if (explorer) {
     const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -191,5 +205,39 @@ import Badge from '../ui/Badge.astro';
     });
 
     renderSaved();
+
+    // Listen button on each Calisthenics level card
+    const listenBtns = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-listen-cali]'));
+    function resetListenBtns() {
+      listenBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        const lbl = b.querySelector<HTMLElement>('[data-listen-label]');
+        if (lbl) lbl.textContent = 'Listen';
+      });
+    }
+
+    listenBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const token = btn.dataset.listenId!;
+        if (getActiveToken() === token) {
+          stopVoice();
+          resetListenBtns();
+          return;
+        }
+        resetListenBtns();
+        btn.setAttribute('aria-pressed', 'true');
+        const lbl = btn.querySelector<HTMLElement>('[data-listen-label]');
+        if (lbl) lbl.textContent = 'Stop';
+        const ok = speakNow(btn.dataset.listenText ?? '', {
+          force: true,
+          interrupt: true,
+          token,
+          onEnd: () => {
+            if (getActiveToken() !== token) resetListenBtns();
+          },
+        });
+        if (!ok) resetListenBtns();
+      });
+    });
   }
 </script>

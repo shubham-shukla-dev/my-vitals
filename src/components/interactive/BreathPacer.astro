@@ -1,6 +1,7 @@
 ---
 import { BREATH_PROTOCOLS } from '../../data/breathing';
 import Badge from '../ui/Badge.astro';
+import VoiceBar from '../ui/VoiceBar.astro';
 
 const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
 ---
@@ -25,6 +26,7 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
+      <VoiceBar id="pacer" />
       <button
         type="button"
         data-sound-toggle
@@ -189,6 +191,8 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
 </section>
 
 <script>
+  import { speakNow, stopVoice } from '../../lib/voiceCoach';
+
   const root = document.querySelector<HTMLElement>('[data-breath-pacer]');
   if (root) {
     interface Phase {
@@ -207,6 +211,34 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
       howTo: string[];
       caution?: string;
       sourceRef: string;
+    }
+
+    function phaseSpokenCue(proto: Protocol, phase: Phase, round: number, total: number): string {
+      // Keep rapid 1s Kapalabhati clean without lagging speech synthesis
+      if (proto.id === 'kapalabhati') {
+        if (phase.label === 'Exhale') {
+          if (round <= 3) return 'Out';
+          if (round % 5 === 0) return String(round);
+          if (round === total) return 'Last one';
+        }
+        return '';
+      }
+
+      if (proto.id === 'nadi') {
+        const inst = phase.instruction.toLowerCase();
+        if (inst.includes('through left')) return phase.label === 'Inhale' ? 'Inhale left' : 'Exhale left';
+        if (inst.includes('through right')) return phase.label === 'Inhale' ? 'Inhale right' : 'Exhale right';
+      }
+
+      if (proto.id === 'bhramari' && phase.label === 'Exhale') {
+        return 'Hum out softly';
+      }
+
+      if (phase.label === 'Inhale Top-Up') return 'Top up';
+      if (phase.label === 'Hold Empty') return 'Hold empty';
+      if (phase.label === 'Hold') return 'Hold';
+      if (phase.label === 'Exhale') return 'Exhale';
+      return 'Inhale';
     }
 
     const protocols: Protocol[] = JSON.parse(root.dataset.protocols ?? '[]');
@@ -288,6 +320,7 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
     function resetPacer() {
       running = false;
       cancelAnimationFrame(rafId);
+      stopVoice();
       currentRound = 1;
       phaseIdx = 0;
       elapsedBeforePause = 0;
@@ -346,11 +379,22 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
             ring.style.transform = 'scale(0.95)';
             startBtn.textContent = 'Restart';
             playChime(523.25);
+            speakNow('Complete. Rest and return to soft nasal breathing.', { interrupt: true });
+            return;
+          }
+          if (currentRound === Math.ceil(totalRounds / 2) + 1 && totalRounds >= 6 && active.id !== 'kapalabhati') {
+            const nextCue = phaseSpokenCue(active, active.phases[phaseIdx], currentRound, totalRounds);
+            speakNow(`Halfway. ${nextCue}`, { interrupt: true });
+            playChime(active.phases[phaseIdx].label.startsWith('Inhale') ? 440 : 329.6);
+            rafId = requestAnimationFrame(tick);
             return;
           }
         }
-        const nextLabel = active.phases[phaseIdx].label;
+        const nextPhase = active.phases[phaseIdx];
+        const nextLabel = nextPhase.label;
         playChime(nextLabel.startsWith('Inhale') ? 440 : nextLabel === 'Exhale' ? 329.6 : 392);
+        const spoken = phaseSpokenCue(active, nextPhase, currentRound, totalRounds);
+        if (spoken) speakNow(spoken, { interrupt: true, rate: active.id === 'kapalabhati' ? 1.15 : undefined });
       }
 
       rafId = requestAnimationFrame(tick);
@@ -360,6 +404,7 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
       if (running) {
         running = false;
         cancelAnimationFrame(rafId);
+        stopVoice();
         elapsedBeforePause += performance.now() - phaseStartMs;
         startBtn.textContent = 'Resume';
         return;
@@ -369,7 +414,15 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
       running = true;
       phaseStartMs = performance.now();
       startBtn.textContent = 'Pause';
-      playChime(active.phases[phaseIdx].label.startsWith('Inhale') ? 440 : 329.6);
+      const firstPhase = active.phases[phaseIdx];
+      playChime(firstPhase.label.startsWith('Inhale') ? 440 : 329.6);
+      const firstCue = phaseSpokenCue(active, firstPhase, currentRound, totalRounds);
+      speakNow(
+        elapsedBeforePause === 0 && currentRound === 1 && phaseIdx === 0
+          ? `${active.name}. ${firstCue || firstPhase.label}`
+          : firstCue || firstPhase.label,
+        { interrupt: true },
+      );
       rafId = requestAnimationFrame(tick);
     });
 
@@ -436,6 +489,7 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
         boltStart = performance.now();
         boltBtn.textContent = 'Stop (First Urge)';
         boltFeedback.classList.add('hidden');
+        speakNow('Start. Pause gently until your first urge to breathe.', { interrupt: true });
         boltRaf = requestAnimationFrame(boltTick);
       } else {
         boltRunning = false;
@@ -451,6 +505,7 @@ const protocolsJson = JSON.stringify(BREATH_PROTOCOLS);
         } else {
           boltFeedback.textContent = `BOLT ${score.toFixed(1)}s — Strong, efficient CO₂ tolerance and calm respiratory control.`;
         }
+        speakNow(boltFeedback.textContent, { interrupt: true });
         try { localStorage.setItem('vitals-bolt-last', score.toFixed(1)); } catch {}
       }
     });

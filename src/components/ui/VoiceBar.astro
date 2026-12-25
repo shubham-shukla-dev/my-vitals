@@ -1,0 +1,135 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const popoverId = `voice-settings-${id}`;
+---
+
+<div class="inline-flex items-center gap-1.5" data-voice-bar>
+  <button
+    type="button"
+    data-voice-toggle
+    aria-pressed="false"
+    class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+      <path data-voice-waves d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" class="hidden" />
+      <path data-voice-mute d="m22 9-6 6m0-6 6 6" />
+    </svg>
+    <span data-voice-label>Voice: Off</span>
+  </button>
+
+  <button
+    type="button"
+    popovertarget={popoverId}
+    popovertargetaction="toggle"
+    aria-label="Voice settings"
+    class="inline-flex min-h-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+  >
+    ▾
+  </button>
+
+  <div
+    id={popoverId}
+    popover="auto"
+    class="vitals-popover w-64 max-w-[calc(100dvw-2rem)] rounded-2xl p-3.5 shadow-xl"
+  >
+    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">Voice Coach Settings</p>
+    <div class="mt-3 space-y-3 text-xs">
+      <label class="block">
+        <span class="mb-1 block font-semibold text-[var(--text)]">Voice</span>
+        <select
+          data-voice-select
+          class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-xs text-[var(--text)]"
+        >
+          <option value="">Auto (Best Calm Voice)</option>
+        </select>
+      </label>
+
+      <div>
+        <span class="mb-1.5 block font-semibold text-[var(--text)]">Speaking Pace</span>
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" data-voice-rate="0.85" class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 font-medium text-[var(--text-muted)] hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]">
+            Calm
+          </button>
+          <button type="button" data-voice-rate="0.94" class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 font-medium text-[var(--text-muted)] hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]">
+            Steady
+          </button>
+          <button type="button" data-voice-rate="1.06" class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 font-medium text-[var(--text-muted)] hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]">
+            Crisp
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-voice-test
+        class="w-full rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 font-semibold text-[var(--accent)] transition-opacity hover:opacity-90"
+      >
+        Test Voice
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    populateVoiceSelect,
+    setVoiceEnabled,
+    setVoiceName,
+    setVoiceRate,
+    speakNow,
+    subscribeVoiceState,
+  } from '../../lib/voiceCoach';
+
+  document.querySelectorAll<HTMLElement>('[data-voice-bar]').forEach((bar) => {
+    const toggleBtn = bar.querySelector<HTMLButtonElement>('[data-voice-toggle]')!;
+    const labelEl = bar.querySelector<HTMLElement>('[data-voice-label]')!;
+    const wavesEl = bar.querySelector<SVGPathElement>('[data-voice-waves]')!;
+    const muteEl = bar.querySelector<SVGPathElement>('[data-voice-mute]')!;
+    const selectEl = bar.querySelector<HTMLSelectElement>('[data-voice-select]')!;
+    const testBtn = bar.querySelector<HTMLButtonElement>('[data-voice-test]')!;
+    const rateBtns = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-voice-rate]'));
+
+    populateVoiceSelect(selectEl);
+
+    subscribeVoiceState((st) => {
+      if (!st.supported) {
+        toggleBtn.disabled = true;
+        labelEl.textContent = 'Voice N/A';
+        toggleBtn.title = 'Your browser does not support Web Speech synthesis.';
+        return;
+      }
+      toggleBtn.setAttribute('aria-pressed', String(st.enabled));
+      labelEl.textContent = st.enabled ? 'Voice: On' : 'Voice: Off';
+      wavesEl.classList.toggle('hidden', !st.enabled);
+      muteEl.classList.toggle('hidden', st.enabled);
+
+      rateBtns.forEach((b) => {
+        const val = Number(b.dataset.voiceRate);
+        b.setAttribute('aria-pressed', String(Math.abs(val - st.rate) < 0.04));
+      });
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      const next = toggleBtn.getAttribute('aria-pressed') !== 'true';
+      setVoiceEnabled(next, true);
+    });
+
+    selectEl.addEventListener('change', () => {
+      setVoiceName(selectEl.value);
+    });
+
+    rateBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setVoiceRate(Number(btn.dataset.voiceRate));
+      });
+    });
+
+    testBtn.addEventListener('click', () => {
+      speakNow('Inhale calmly through your nose. Keep your shoulders soft.', { force: true, interrupt: true });
+    });
+  });
+</script>
