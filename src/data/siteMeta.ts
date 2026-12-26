@@ -8,7 +8,7 @@ export const SITE_META = {
 } as const;
 
 export interface VitalsTrack {
-  id: 'yoga' | 'calisthenics' | 'breathing' | 'routines' | 'library';
+  id: 'start' | 'yoga' | 'calisthenics' | 'breathing' | 'routines' | 'library';
   route: string;
   label: string;
   title: string;
@@ -16,10 +16,26 @@ export interface VitalsTrack {
   metric: string;
   summary: string;
   highlights: string[];
-  icon: 'yoga' | 'strength' | 'breath' | 'routine' | 'library';
+  icon: 'yoga' | 'strength' | 'breath' | 'routine' | 'library' | 'home';
 }
 
 export const VITALS_TRACKS: VitalsTrack[] = [
+  {
+    id: 'start',
+    route: 'start',
+    label: 'Start Here',
+    title: 'Beginner Day-1 Roadmap',
+    accentBadge: 'New? Read First',
+    metric: '5 Min Read · First Session',
+    summary:
+      'Never trained yoga, calisthenics, or breathwork before? Start here. Plain-English roadmap, how the 3 pillars connect, glossary decoder, and your exact first 10 minutes.',
+    highlights: [
+      'Zero jargon decoder (tempo, RIR, progressions, pelvic tilt)',
+      'Exact Day-1 checklist + 10-minute beginner blueprint',
+      'How to self-audit pain vs. productive effort safely',
+    ],
+    icon: 'home',
+  },
   {
     id: 'yoga',
     route: 'yoga',

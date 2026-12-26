@@ -9,6 +9,8 @@ export interface BreathProtocol {
   phases: { label: 'Inhale' | 'Inhale Top-Up' | 'Hold' | 'Exhale' | 'Hold Empty'; seconds: number; instruction: string }[];
   defaultRounds: number;
   bestFor: string[];
+  howItHelps: string;
+  prerequisites: string;
   mechanics: string;
   howTo: string[];
   caution?: string;
@@ -30,6 +32,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 6,
     bestFor: ['Acute stress spike', 'Pre-presentation nerves', 'Frustration / overwhelm'],
+    howItHelps: 'The fastest proven in-the-moment stress brake — drops heart rate and physical tension within 30 to 60 seconds without sitting down or closing your eyes.',
+    prerequisites: 'None — safe anywhere, seated, standing, or walking.',
     mechanics:
       'The second short inhale reinflates collapsed air sacs (alveoli), maximizing CO₂ offload on the following long exhale. Long exhales stimulate the vagus nerve to rapidly slow heart rate.',
     howTo: [
@@ -55,6 +59,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 8,
     bestFor: ['Deep work warm-up', 'Steady composure', 'Post-conflict reset'],
+    howItHelps: 'Steadies racing thoughts before demanding study or meetings while keeping you alert and sharp instead of sleepy.',
+    prerequisites: 'None — if 4s feels tight, start comfortably at 3-3-3-3.',
     mechanics:
       'Equal-ratio breathing balances sympathetic alertness and parasympathetic calm while building calm tolerance to normal CO₂ rises during the brief pauses.',
     howTo: [
@@ -78,6 +84,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 6,
     bestFor: ['Falling asleep', 'Racing thoughts at night', 'Post-workout cool-down'],
+    howItHelps: 'Acts as a gentle off-switch for anxious evening thoughts by doubling the exhale length relative to your inhale.',
+    prerequisites: 'Comfortable nasal breathing (if the 7s hold causes strain, use 4-4-8 first).',
     mechanics:
       'Making the exhale twice as long as the inhale strongly biases the nervous system toward parasympathetic “rest-and-digest” dominance and drops heart rate.',
     howTo: [
@@ -101,6 +109,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 11,
     bestFor: ['Daily baseline training', 'HRV improvement', 'Anxiety management'],
+    howItHelps: 'One of the best daily habits for heart-rate variability (HRV), emotional steadiness, and lower resting breath rate — zero straining required.',
+    prerequisites: 'None — even if 5.5s feels long, begin with 4.5s in and 4.5s out.',
     mechanics:
       'Breathing near ~5.5 breaths per minute (5.5s in, 5.5s out) synchronizes heart rate variability (HRV), blood pressure waves, and respiratory rhythm for peak cardiovascular efficiency.',
     howTo: [
@@ -125,6 +135,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 6,
     bestFor: ['Pre-meditation focus', 'Clearing nasal congestion', 'Evening mental clarity'],
+    howItHelps: 'Sharpens calm attention immediately using gentle hand rhythm and warms/opens nasal airflow evenly on both sides.',
+    prerequisites: 'At least partial airflow through both nostrils (skip during severe sinus blockages).',
     mechanics:
       'Slow unilateral nasal breathing deepens attention through tactile focus, warms/humidifies air, releases nitric oxide from sinuses, and balances calm alertness.',
     howTo: [
@@ -148,6 +160,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 8,
     bestFor: ['Correcting chest-only breathing', 'Better core bracing', 'Desk tension relief'],
+    howItHelps: 'Fixes shallow neck-and-chest breathing, reduces upper-shoulder tension, and teaches core pressure bracing for squats and planks.',
+    prerequisites: 'None — easiest to feel lying on your back with bent knees on Day 1.',
     mechanics:
       'Replaces shallow upper-trap/neck breathing with true piston-like diaphragm descent, expanding the bottom ribcage sideways, forward, AND backward.',
     howTo: [
@@ -170,6 +184,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 6,
     bestFor: ['Instant quiet mind', 'Sinus & nitric oxide boost', 'Tension headache relief'],
+    howItHelps: 'Boosts sinus nitric oxide significantly while naturally slowing your exhale — soothing headaches, jaw tension, and busy inner chatter.',
+    prerequisites: 'None — safe seated or lying down.',
     mechanics:
       'Humming dramatically increases nasal nitric oxide output (a vasodilator that opens airways and aids oxygen uptake) while vibrating sinus cavities and extending the exhale effortlessly.',
     howTo: [
@@ -192,6 +208,8 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     ],
     defaultRounds: 20,
     bestFor: ['Morning grogginess', 'Pre-workout alertness', 'Clearing lethargy'],
+    howItHelps: 'Quickly raises warmth, energy, and alertness before morning movement without relying solely on extra caffeine.',
+    prerequisites: 'Empty stomach (2+ hrs after meals) + comfortable baseline 360° nasal breathing.',
     mechanics:
       'Short rhythmic abdominal pumps increase sympathetic alertness and clear stale upper-airway gas. Because it mildly lowers CO₂, always follow with 1 minute of calm slow nasal breathing.',
     howTo: [

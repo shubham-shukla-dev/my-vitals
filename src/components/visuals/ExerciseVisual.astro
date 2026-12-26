@@ -1,0 +1,296 @@
+---
+import { getFigureSpec, type FigureFrame, type PropShape } from '../../lib/exerciseFigures';
+
+interface Props {
+  figureId: string;
+  label?: string;
+  class?: string;
+  compact?: boolean;
+}
+
+const { figureId, label, class: className = '', compact = false } = Astro.props;
+const spec = getFigureSpec(figureId);
+const hasTwoFrames = spec.frames.length > 1;
+const uid = `fig-${figureId}-${Math.random().toString(36).slice(2, 7)}`;
+
+const propColor = (c?: PropShape['color']) => {
+  if (c === 'accent') return 'var(--accent)';
+  if (c === 'secondary') return 'var(--accent-2)';
+  if (c === 'good') return 'var(--good)';
+  if (c === 'trap') return 'var(--trap)';
+  return 'var(--text-muted)';
+};
+
+const segStyle = (role: FigureFrame['segments'][number]['role']) => {
+  switch (role) {
+    case 'primary':
+      return { stroke: 'var(--accent)', opacity: '1' };
+    case 'secondary':
+      return { stroke: 'var(--accent-2)', opacity: '1' };
+    case 'back-limb':
+      return { stroke: 'var(--text-muted)', opacity: '0.52' };
+    case 'body':
+      return { stroke: 'var(--text)', opacity: '0.2' };
+    default:
+      return { stroke: 'var(--text)', opacity: '0.92' };
+  }
+};
+---
+
+<div
+  class={`exercise-visual rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-2.5 ${className}`}
+  data-exercise-visual={uid}
+  data-frame-count={spec.frames.length}
+  data-active-frame="0"
+>
+  <div class="mb-1 flex items-center justify-between gap-2 px-1">
+    <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+      {spec.viewLabel}
+    </span>
+    {hasTwoFrames && (
+      <div class="inline-flex items-center gap-1" role="group" aria-label="Toggle movement frames">
+        <button
+          type="button"
+          data-fig-step="0"
+          aria-pressed="true"
+          class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
+        >
+          1
+        </button>
+        <button
+          type="button"
+          data-fig-step="1"
+          aria-pressed="false"
+          class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] hover:border-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
+        >
+          2
+        </button>
+        <button
+          type="button"
+          data-fig-play
+          aria-pressed="false"
+          title="Animate between Step 1 and Step 2"
+          class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)] hover:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)]"
+        >
+          ▶
+        </button>
+      </div>
+    )}
+  </div>
+
+  <!-- SVG Stage -->
+  <div class="relative overflow-hidden rounded-xl bg-[var(--surface)]/70">
+    {spec.frames.map((frame, fIdx) => (
+      <svg
+        viewBox="0 0 280 175"
+        class={`w-full pose-svg ${compact ? 'h-36' : 'h-44'} ${fIdx === 0 ? 'block' : 'hidden'}`}
+        data-fig-frame={fIdx}
+        role={label && fIdx === 0 ? 'img' : undefined}
+        aria-label={label && fIdx === 0 ? `${label} — ${frame.label}` : undefined}
+        aria-hidden={label && fIdx === 0 ? undefined : 'true'}
+      >
+        <defs>
+          <marker id={`${uid}-arr-a`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker id={`${uid}-arr-s`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-2)" />
+          </marker>
+        </defs>
+
+        <!-- Subtle studio mat & baseline -->
+        <rect x="20" y="148" width="240" height="5" rx="2.5" fill="var(--border)" opacity="0.7" />
+        <line x1="12" y1="148" x2="268" y2="148" stroke="var(--text-muted)" stroke-width="1" opacity="0.3" />
+
+        <!-- Props & Guides -->
+        {frame.props?.map((p) => {
+          const col = propColor(p.color);
+          if (p.type === 'rect') {
+            return (
+              <g>
+                <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="3" fill={col} fill-opacity="0.22" stroke={col} stroke-width="1.3" />
+                {p.label && (
+                  <text x={(p.x ?? 0) + (p.w ?? 0) / 2} y={(p.y ?? 0) - 4} text-anchor="middle" font-size="8.5" font-weight="600" fill={col}>
+                    {p.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          if (p.type === 'line') {
+            return (
+              <g>
+                <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} stroke={col} stroke-width="2.4" stroke-linecap="round" />
+                {p.label && (
+                  <text x={((p.x1 ?? 0) + (p.x2 ?? 0)) / 2} y={Math.min(p.y1 ?? 0, p.y2 ?? 0) - 5} text-anchor="middle" font-size="8.5" font-weight="600" fill={col}>
+                    {p.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          if (p.type === 'dashed') {
+            return (
+              <g>
+                <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} stroke={col} stroke-width="1.4" stroke-dasharray="4 3.5" opacity="0.8" />
+                {p.label && (
+                  <text x={((p.x1 ?? 0) + (p.x2 ?? 0)) / 2} y={Math.min(p.y1 ?? 0, p.y2 ?? 0) - 5} text-anchor="middle" font-size="8.5" font-weight="600" fill={col}>
+                    {p.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          if (p.type === 'arrow') {
+            const markerId = p.color === 'secondary' ? `url(#${uid}-arr-s)` : `url(#${uid}-arr-a)`;
+            return (
+              <g>
+                <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} stroke={col} stroke-width="1.8" marker-end={markerId} />
+                {p.label && (
+                  <text x={p.x1} y={(p.y1 ?? 0) - 5} text-anchor="middle" font-size="8.5" font-weight="700" fill={col}>
+                    {p.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          if (p.type === 'circle') {
+            return (
+              <g>
+                <circle cx={p.cx} cy={p.cy} r={p.r} fill={col} fill-opacity="0.18" stroke={col} stroke-width="1.4" stroke-dasharray="3 2" />
+                {p.label && (
+                  <text x={p.cx} y={(p.cy ?? 0) - (p.r ?? 0) - 5} text-anchor="middle" font-size="8.5" font-weight="600" fill={col}>
+                    {p.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          if (p.type === 'curve' && p.d) {
+            return <path d={p.d} fill="none" stroke={col} stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />;
+          }
+          return null;
+        })}
+
+        <!-- Human Body Segments (proper rounded anatomical silhouettes) -->
+        {frame.segments.map((seg) => {
+          const st = segStyle(seg.role);
+          const pointsStr = seg.pts.map((p) => `${p[0]},${p[1]}`).join(' ');
+          return (
+            <polyline
+              points={pointsStr}
+              fill={seg.role === 'body' ? 'var(--surface-muted)' : 'none'}
+              stroke={st.stroke}
+              stroke-opacity={st.opacity}
+              stroke-width={seg.width ?? 8}
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          );
+        })}
+
+        <!-- Head with optional gaze dot -->
+        {frame.head && (
+          <g>
+            <circle
+              cx={frame.head.cx}
+              cy={frame.head.cy}
+              r={frame.head.r ?? 9}
+              fill="var(--surface)"
+              stroke="var(--text)"
+              stroke-width="2.6"
+            />
+            {frame.head.look && (
+              <circle cx={frame.head.look[0]} cy={frame.head.look[1]} r="1.8" fill="var(--text)" />
+            )}
+          </g>
+        )}
+
+        <!-- Highlighted Joint Dots -->
+        {frame.joints?.map((j) => (
+          <circle
+            cx={j.pt[0]}
+            cy={j.pt[1]}
+            r="4"
+            fill={j.tone === 'secondary' ? 'var(--accent-2)' : j.tone === 'accent' ? 'var(--accent)' : 'var(--text)'}
+            stroke="var(--surface)"
+            stroke-width="1.6"
+          />
+        ))}
+
+        <!-- Subtle Key Checkpoint Badge inside corner -->
+        {frame.badge && (
+          <g>
+            <rect x="10" y="10" width={Math.min(160, frame.badge.length * 5.8 + 14)} height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+            <text x="17" y="22" font-size="8.6" font-weight="700" fill="var(--text)">
+              {frame.badge}
+            </text>
+          </g>
+        )}
+      </svg>
+    ))}
+  </div>
+
+  <!-- Legend & Frame Caption -->
+  <div class="mt-2 flex items-start justify-between gap-2 px-1">
+    <p class="text-[11px] leading-snug text-[var(--text-muted)]" data-fig-cue>
+      <strong class="text-[var(--text)]">{spec.frames[0].label}:</strong> {spec.frames[0].cue}
+    </p>
+  </div>
+  <div class="mt-1.5 flex items-center gap-3 px-1 text-[10px] text-[var(--text-muted)]">
+    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span> Primary focus</span>
+    <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[var(--accent-2)]"></span> Key cue / joint</span>
+  </div>
+
+  <script is:inline define:vars={{ uid, frameMeta: spec.frames.map((f) => ({ label: f.label, cue: f.cue })) }}>
+    (() => {
+      const root = document.querySelector(`[data-exercise-visual="${uid}"]`);
+      if (!root) return;
+      const svgs = Array.from(root.querySelectorAll('[data-fig-frame]'));
+      if (svgs.length < 2) return;
+      const stepBtns = Array.from(root.querySelectorAll('[data-fig-step]'));
+      const playBtn = root.querySelector('[data-fig-play]');
+      const cueEl = root.querySelector('[data-fig-cue]');
+      let active = 0;
+      let timer = null;
+
+      function showFrame(idx) {
+        active = idx;
+        svgs.forEach((s, i) => {
+          s.classList.toggle('hidden', i !== idx);
+          s.classList.toggle('block', i === idx);
+        });
+        stepBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        if (cueEl && frameMeta[idx]) {
+          cueEl.innerHTML = `<strong class="text-[var(--text)]">${frameMeta[idx].label}:</strong> ${frameMeta[idx].cue}`;
+        }
+      }
+
+      stepBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+            playBtn?.setAttribute('aria-pressed', 'false');
+            if (playBtn) playBtn.textContent = '▶';
+          }
+          showFrame(Number(b.getAttribute('data-fig-step')));
+        });
+      });
+
+      playBtn?.addEventListener('click', () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          playBtn.setAttribute('aria-pressed', 'false');
+          playBtn.textContent = '▶';
+          return;
+        }
+        playBtn.setAttribute('aria-pressed', 'true');
+        playBtn.textContent = '❚❚';
+        showFrame(active === 0 ? 1 : 0);
+        timer = window.setInterval(() => showFrame(active === 0 ? 1 : 0), 1700);
+      });
+    })();
+  </script>
+</div>

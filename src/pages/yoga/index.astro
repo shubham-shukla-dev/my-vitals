@@ -2,7 +2,7 @@
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
-import PoseDiagram from '../../components/ui/PoseDiagram.astro';
+import ExerciseVisual from '../../components/visuals/ExerciseVisual.astro';
 import InteractiveBook from '../../components/sections/InteractiveBook.astro';
 import { YOGA_POSES, YOGA_FLOWS, YOGA_BOOK_CHAPTERS } from '../../data/yoga';
 
@@ -84,7 +84,7 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
                   type="button"
                   data-listen-card
                   data-listen-id={`yoga-${pose.id}`}
-                  data-listen-text={`${pose.name}. Hold for ${pose.hold}. Breath cue: ${pose.breathCue} Setup: ${pose.setupCues.join(' ')} You should feel: ${pose.feelItHere} Watch out for: ${pose.commonTraps[0].mistake}. Fix: ${pose.commonTraps[0].fix}`}
+                  data-listen-text={`${pose.name}. How it helps: ${pose.howItHelps} Prerequisites: ${pose.prerequisites} Hold for ${pose.hold}. Breath cue: ${pose.breathCue} Setup: ${pose.setupCues.join(' ')} You should feel: ${pose.feelItHere} Watch out for: ${pose.commonTraps[0].mistake}. Fix: ${pose.commonTraps[0].fix}`}
                   aria-pressed="false"
                   class="inline-flex min-h-7 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-contrast)]"
                 >
@@ -95,24 +95,28 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
               </div>
             </div>
 
-            <!-- Diagram + Target Area -->
-            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
-              <div class="rounded-xl border border-[var(--border)]/70 bg-[var(--bg)] p-2 sm:col-span-5">
-                <PoseDiagram pose={pose.diagram} class="mx-auto h-32 w-full" label={`${pose.name} alignment diagram`} />
+            <!-- Rich Animated Anatomical Visual Demonstration -->
+            <div class="mt-4">
+              <ExerciseVisual figureId={pose.diagram} label={`${pose.name} visual demonstration`} />
+            </div>
+
+            <!-- Target Area + Breath Cue -->
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                {pose.targetArea.map((t) => (
+                  <span class="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text)]">{t}</span>
+                ))}
               </div>
-              <div class="flex flex-col justify-between gap-2 sm:col-span-7">
-                <div>
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">Target Area</p>
-                  <div class="mt-1 flex flex-wrap gap-1.5">
-                    {pose.targetArea.map((t) => (
-                      <span class="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text)]">{t}</span>
-                    ))}
-                  </div>
-                </div>
-                <div class="rounded-xl bg-[var(--accent-soft)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text)]">
-                  <strong class="text-[var(--accent)]">Breath:</strong> {pose.breathCue}
-                </div>
-              </div>
+            </div>
+
+            <div class="mt-3 rounded-xl bg-[var(--accent-soft)]/55 px-3 py-2 text-xs leading-relaxed text-[var(--text)]">
+              <strong class="text-[var(--accent)]">Breath:</strong> {pose.breathCue}
+            </div>
+
+            <!-- How It Helps & Prerequisites (Crystal Clear Beginner Info) -->
+            <div class="mt-3 space-y-2 rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 p-3 text-xs leading-relaxed">
+              <p><strong class="text-[var(--accent)]">How it helps you:</strong> <span class="text-[var(--text)]">{pose.howItHelps}</span></p>
+              <p><strong class="text-[var(--text)]">Prerequisites:</strong> <span class="text-[var(--text-muted)]">{pose.prerequisites}</span></p>
             </div>
 
             <!-- Setup Cues -->
@@ -151,11 +155,12 @@ const categories = ['All', 'Foundation', 'Mobility', 'Strength', 'Recovery'] as 
 
               <details class="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-2">
                 <summary class="text-xs font-semibold text-[var(--text)]">
-                  Easier Modification &amp; Next Progression
+                  How It’s Built &amp; Scaling (Anatomy + Easier/Harder)
                 </summary>
-                <div class="mt-2 space-y-1.5 text-xs text-[var(--text-muted)]">
-                  <p><strong class="text-[var(--text)]">Easier:</strong> {pose.regression}</p>
-                  <p><strong class="text-[var(--text)]">Harder:</strong> {pose.progression}</p>
+                <div class="mt-2 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                  <p><strong class="text-[var(--text)]">How it’s built:</strong> {pose.howItIsBuilt}</p>
+                  <p><strong class="text-[var(--text)]">Easier version:</strong> {pose.regression}</p>
+                  <p><strong class="text-[var(--text)]">Harder progression:</strong> {pose.progression}</p>
                   <p class="pt-1 text-[11px] italic">Ref: {pose.sourceRef}</p>
                 </div>
               </details>

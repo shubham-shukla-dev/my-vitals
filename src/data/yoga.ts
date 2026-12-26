@@ -22,6 +22,9 @@ export interface YogaPose {
   breathCue: string;
   diagram: PoseDiagramId;
   targetArea: string[];
+  howItHelps: string;
+  howItIsBuilt: string;
+  prerequisites: string;
   setupCues: string[];
   feelItHere: string;
   commonTraps: { mistake: string; fix: string }[];
@@ -63,6 +66,11 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Slow nasal inhale expanding lower ribs; steady exhale dropping shoulders.',
     diagram: 'mountain',
     targetArea: ['Postural stack', 'Core bracing', 'Foot tripod'],
+    howItHelps:
+      'Teaches your body what effortless upright posture actually feels like — reducing daily neck strain, slouching, and lower-back fatigue while standing or waiting.',
+    howItIsBuilt:
+      'Vertical skeletal stacking: ankle → knee → hip → ribcage → ear on one plumb line. Intrinsic foot muscles grip evenly while quads, glutes, and deep abs provide light 20% tone.',
+    prerequisites: 'None — safe on Day 1 for anyone who can stand comfortably.',
     setupCues: [
       'Feet hip-width apart (more stable than toes touching). Spread toes and press evenly through big toe mound, pinky mound, and heel.',
       'Soften knees 2% — never hyper-lock them backward.',
@@ -88,15 +96,20 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Inhale into Cow (chest lifts); exhale into Cat (spine rounds, push floor).',
     diagram: 'cat-cow',
     targetArea: ['Thoracic spine', 'Pelvic tilt control', 'Wrist prep'],
+    howItHelps:
+      'Wakes up a stiff back within 60 seconds, relieves desk-slump upper-back tightness, and teaches you how to control pelvic tilt — essential before squats, planks, and lunges.',
+    howItIsBuilt:
+      'Alternates full spinal flexion (Cat: abs + serratus contract to round spine) and controlled extension (Cow: spinal erectors + mid-back glide chest forward) inside a gentle four-point load.',
+    prerequisites: 'None — if kneeling bothers your knees, place a folded towel underneath or do it seated in a chair.',
     setupCues: [
       'Wrists directly under shoulders, knees directly under hips. Spread fingers wide and grip the mat slightly.',
-      'Cow (inhale): tilt pelvis forward, drop belly gently, pull chest forward *between* upper arms (don’t crank neck straight up).',
+      'Cow (inhale): tilt pelvis forward, drop belly gently, pull chest forward between upper arms (don’t crank neck straight up).',
       'Cat (exhale): tuck tailbone under first, wave the rounding up mid-back, push hands down to separate shoulder blades.',
       'Move one vertebra at a time — slower beats bigger.',
     ],
     feelItHere: 'Smooth wave of mobility along the mid and upper back, subtle abdominal contraction at the top of Cat.',
     commonTraps: [
-      { mistake: 'Cranking only the lower back and neck', fix: 'Initiate from the tailbone and deliberately round/lift the bra-line area (thoracic spine).' },
+      { mistake: 'Cranking only the lower back and neck', fix: 'Initiate from the tailbone and deliberately round/lift the mid-back between shoulder blades.' },
       { mistake: 'Dumping weight into wrists', fix: 'Press strongly through knuckles and base of index finger; curl fingers slightly like suction cups.' },
     ],
     regression: 'Perform seated on a chair with hands on knees, or place folded towel under knees.',
@@ -113,17 +126,22 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Steady nasal breathing; each exhale lengthens spine from wrists to tailbone.',
     diagram: 'downward-dog',
     targetArea: ['Shoulders', 'Hamstrings', 'Calves', 'Full spine decompression'],
+    howItHelps:
+      'Decompresses your entire spine after sitting, strengthens overhead shoulder endurance, and stretches tight calves and hamstrings simultaneously — making it one of the highest-return moves in yoga.',
+    howItIsBuilt:
+      'An inverted V closed-chain load: arms press overhead into flexion (deltoids, serratus, triceps), pelvis hinges forward into hip flexion, and hamstrings/calves lengthen along the posterior chain.',
+    prerequisites: 'Comfortable light wrist load (try hands on a wall or counter first if wrists hurt).',
     setupCues: [
-      'Start in a high plank to measure ideal length — then push hips up and back *without* moving hands or feet.',
-      'Press firmly through the base of index fingers and thumbs; rotate upper arms slightly outward (armpits turn gently toward your face).',
+      'Start in a high plank to measure ideal length — then push hips up and back WITHOUT moving hands or feet.',
+      'Press firmly through the base of index fingers and thumbs; rotate upper arms slightly outward.',
       'BEND YOUR KNEES generously so your tailbone points high and your spine stays straight.',
       'Let head hang relaxed between upper arms; gaze toward knees or shins.',
     ],
     feelItHere: 'Long diagonal line from wrists through shoulders to hips; moderate stretch in calves and back of thighs.',
     commonTraps: [
       { mistake: 'Locking legs straight and rounding the upper/lower back', fix: 'Bend knees 20–40° and lift heels. A flat spine beats heels on the floor every single time.' },
-      { mistake: 'Hands too close to feet (looks like a narrow A-frame)', fix: 'Shift forward to plank once to calibrate true length — your heels are *supposed* to hover at first.' },
-      { mistake: 'Wrist pain from flat palms', fix: 'Shift weight back toward hips, claw fingertips gently, or roll the front edge of your mat under your heels of palms.' },
+      { mistake: 'Hands too close to feet (narrow A-frame)', fix: 'Shift forward to plank once to calibrate true length — heels are supposed to hover at first.' },
+      { mistake: 'Wrist pain from flat palms', fix: 'Shift weight back toward hips, claw fingertips gently, or roll the front edge of your mat under your palms.' },
     ],
     regression: 'Hands elevated on a sturdy table, chair, or wall (Half Downward Dog) to unload wrists and open shoulders easily.',
     progression: 'Pedal heels one at a time, then lift one leg into Three-Legged Dog keeping both hips square.',
@@ -136,9 +154,14 @@ export const YOGA_POSES: YogaPose[] = [
     category: 'Recovery',
     level: 'All Levels',
     hold: '45–90s',
-    breathCue: 'Breathe into the *back* of your ribcage — feel your lower back expand on each inhale.',
+    breathCue: 'Breathe into the BACK of your ribcage — feel your lower back expand on each inhale.',
     diagram: 'childs-pose',
     targetArea: ['Lower back decompression', 'Hips', 'Ankles', 'Nervous system reset'],
+    howItHelps:
+      'Acts as a safe reset button mid-workout or before bed — relieves compressed lower-back muscles, gently opens tight hips, and calms breathing automatically.',
+    howItIsBuilt:
+      'Deep passive hip flexion and ankle plantarflexion with a long gently flexed spine; resting the forehead signals the nervous system to drop muscular guarding.',
+    prerequisites: 'None — if knees feel tight, tuck a rolled towel behind the knee crease or rest torso on a pillow.',
     setupCues: [
       'Big toes touch; take knees wide (easier for hips/belly) or keep knees together (deeper low-back stretch).',
       'Sink hips back toward heels. If they hover, tuck a folded blanket between thighs and calves.',
@@ -164,10 +187,15 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Shallow steady ribs breathing — do not hold your breath.',
     diagram: 'plank',
     targetArea: ['Anterior core', 'Serratus anterior', 'Quads & glutes'],
+    howItHelps:
+      'Builds deep trunk stiffness that protects your lower back during push-ups, carrying groceries, and daily lifting — directly bridging yoga and calisthenics.',
+    howItIsBuilt:
+      'Anti-extension isometric: gravity pulls hips downward while rectus abdominis, transverse abs, quads, and glutes hold the pelvis tucked neutral. Serratus anterior stabilizes shoulder blades flat.',
+    prerequisites: 'Able to hold a kneeling plank for 20s without lower-back discomfort.',
     setupCues: [
       'Wrists stacked under shoulders, fingers spread gripping floor.',
-      'Push the floor away so the space *between* shoulder blades gently rounds slightly (protraction — active shoulders!).',
-      'Squeeze quads, lightly squeeze glutes, and pull belt buckle toward lower ribs (posterior pelvic tilt).',
+      'Push the floor away so the space between shoulder blades gently rounds slightly (active shoulders).',
+      'Squeeze quads, lightly squeeze glutes, and pull belt buckle toward lower ribs.',
       'Look 6–12 inches ahead of fingertips so neck aligns with spine.',
     ],
     feelItHere: 'Deep tension in abs, upper chest/serratus, front thighs — ZERO pressure in lower back.',
@@ -189,11 +217,16 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Inhale to glide chest forward and up; exhale to soften shoulders away from ears.',
     diagram: 'cobra',
     targetArea: ['Upper back extensors', 'Chest opening', 'Spine endurance'],
+    howItHelps:
+      'Directly reverses rounded "tech-neck" shoulders by teaching your upper-back muscles to lift your chest actively without compressing your lower back.',
+    howItIsBuilt:
+      'Active thoracic extension: spinal erectors, rhomboids, and lower traps lift the sternum while grounded toenails and lightly engaged glutes anchor the pelvis to prevent lumbar pinching.',
+    prerequisites: 'None — start with Sphinx Pose (forearms flat) if your lower back feels stiff.',
     setupCues: [
       'Lie face down with tops of feet pressing into the mat (all 10 toenails grounded).',
       'Place palms under shoulders, hugging elbows straight back beside ribcage.',
       'Before lifting, lightly engage glutes and press pubic bone into the floor to protect low back.',
-      'Lift chest using *back muscles* first — test by lifting hands 1 inch off floor; if you crash down, you were pushing too hard with your arms.',
+      'Lift chest using back muscles first — test by lifting hands 1 inch off floor; if you crash down, you pushed too hard with arms.',
     ],
     feelItHere: 'Warm activation along upper/mid back muscles and open collarbones — NOT pinching in the lower lumbar.',
     commonTraps: [
@@ -214,15 +247,20 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Exhale to gently tuck tailbone and deepen front-of-hip stretch.',
     diagram: 'low-lunge',
     targetArea: ['Hip flexors (psoas/iliacus)', 'Front thigh', 'Balance'],
+    howItHelps:
+      'Unlocks tight hip flexors from hours of desk sitting or driving — which immediately eases dull lower-back tightness and lets you squat and walk with a freer stride.',
+    howItIsBuilt:
+      'Posterior pelvic tilt paired with gentle hip extension isolates the psoas and rectus femoris on the rear leg while the front ankle, quad, and glute stabilize balance.',
+    prerequisites: 'None — always pad the rear knee with a folded towel or doubled mat if sensitive.',
     setupCues: [
       'Front knee stacks directly above or slightly behind ankle; all toes point straight forward.',
       'Back knee rests on mat (pad with folded towel or mat edge if sensitive).',
       'Scissor legs gently toward each other for stability before rising.',
-      'CRITICAL: Tuck your pelvis slightly under (imagine tilting a bucket of water backward) *before* shifting hips forward.',
+      'CRITICAL: Tuck your pelvis slightly under BEFORE shifting hips forward.',
     ],
-    feelItHere: 'Deep, unmistakable stretch along the front of the *back* hip and upper thigh.',
+    feelItHere: 'Deep, unmistakable stretch along the front of the BACK hip and upper thigh.',
     commonTraps: [
-      { mistake: 'Sinking forward with an arched lower back (zero hip flexor stretch, lots of back compression)', fix: 'Back hips up 2 inches, tuck tailbone firmly, squeeze back glute, then glide forward only 1 inch.' },
+      { mistake: 'Sinking forward with an arched lower back', fix: 'Back hips up 2 inches, tuck tailbone firmly, squeeze back glute, then glide forward only 1 inch.' },
       { mistake: 'Front knee wobbling inward', fix: 'Press big toe down and lightly guide front knee in line with second/third toe.' },
     ],
     regression: 'Keep hands resting on front thigh or chair beside you for balance.',
@@ -239,16 +277,21 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Steady breath while holding tension in legs and softness in shoulders.',
     diagram: 'warrior-two',
     targetArea: ['Quads', 'Inner thighs', 'Hip external rotation', 'Endurance'],
+    howItHelps:
+      'Builds resilient knee-and-hip endurance, opens tight inner thighs, and trains calm breathing while your legs are working hard — great carryover for hiking and running.',
+    howItIsBuilt:
+      'Wide split-stance isometric: front hip externally rotates and bends near 90° (quad + glute medius work), back leg extends strongly anchoring lateral ankle stability, torso stays vertically balanced.',
+    prerequisites: 'Comfortable holding a shallow bodyweight split stance without sharp knee pain.',
     setupCues: [
       'Take a wide stance (roughly 3.5–4 feet). Front toes face straight ahead; back foot angled slightly inward (~15°).',
       'Front heel roughly aligns with the arch of your back foot.',
       'Bend front knee to track over the 2nd–3rd toe (never collapsing inward). Keep back leg straight and press into its outer edge.',
-      'Torso stays strictly vertical over hips — don’t lean forward toward your front hand. Extend arms T-shape, gaze over front fingertips.',
+      'Torso stays strictly vertical over hips — don’t lean forward. Extend arms T-shape, gaze over front fingertips.',
     ],
     feelItHere: 'Strong work in front thigh and glute, active stretch across inner thighs, open chest.',
     commonTraps: [
-      { mistake: 'Front knee collapsing inward past big toe', fix: 'Actively press front knee outward until you can glance down and see your big toe inside the knee.' },
-      { mistake: 'Leaning torso forward toward the front leg', fix: 'Pull back hand slightly as if someone is gently tugging it backward to center torso over pelvis.' },
+      { mistake: 'Front knee collapsing inward past big toe', fix: 'Actively press front knee outward until you can see your big toe inside the knee.' },
+      { mistake: 'Leaning torso forward toward the front leg', fix: 'Pull back hand slightly backward to center torso directly over pelvis.' },
     ],
     regression: 'Shorten your stance and hold a shallower knee bend (hands on hips if arms tire).',
     progression: 'Sink front thigh closer to parallel with floor while keeping outer back foot anchored flat.',
@@ -264,15 +307,20 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Inhale to lengthen both sides of torso; exhale to open chest slightly toward sky.',
     diagram: 'triangle',
     targetArea: ['Hamstrings', 'Inner thighs', 'Obliques', 'Lateral spine'],
+    howItHelps:
+      'Opens stiff side-waists, inner thighs, and hamstrings simultaneously while training your core (obliques) to support a long sideways hinge safely.',
+    howItIsBuilt:
+      'Lateral pelvic tilt over a straight (2% micro-bent) front leg lengthens adductors and hamstrings while the top-side obliques hold the torso suspended sideways without collapsing forward.',
+    prerequisites: 'No need to touch the floor! Resting your hand on your upper shin or a chair makes this Day-1 accessible.',
     setupCues: [
-      'From Warrior II stance, straighten front leg with a *tiny 2% micro-bend* (don’t lock knee backward).',
+      'From Warrior II stance, straighten front leg with a tiny 2% micro-bend (don’t lock knee backward).',
       'Shift hips back toward the rear foot while reaching front arm far forward.',
-      'Hinge straight sideways (as if sliding between two panes of glass). Rest bottom hand lightly on shin, ankle, or knee — never crush weight into it.',
-      'Top arm reaches straight up; rotate ribcage open. Gaze down (easiest on neck), straight ahead, or gently up.',
+      'Hinge straight sideways (like sliding between two panes of glass). Rest bottom hand lightly on shin or ankle.',
+      'Top arm reaches straight up; rotate ribcage open. Gaze down (easiest on neck) or straight ahead.',
     ],
     feelItHere: 'Clean stretch down inner front thigh, hamstring, and top side-waist.',
     commonTraps: [
-      { mistake: 'Forcing hand to floor by collapsing torso forward', fix: 'Slide bottom hand *higher* up your shin until both shoulders stack vertically.' },
+      { mistake: 'Forcing hand to floor by collapsing torso forward', fix: 'Slide bottom hand HIGHER up your shin until both shoulders stack vertically.' },
       { mistake: 'Hyperextending front knee', fix: 'Engage front quad and keep a micro-bend; press down through ball of front big toe.' },
     ],
     regression: 'Rest bottom hand on a chair seat or upper shin; keep gaze down toward front foot.',
@@ -289,11 +337,16 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Short calm nasal breaths — jaw unclenched even as legs burn.',
     diagram: 'chair',
     targetArea: ['Quads', 'Glutes', 'Upper back posture', 'Ankle mobility'],
+    howItHelps:
+      'Rapidly builds leg stamina and teaches proper hip-back squat mechanics — making climbing stairs and standing up from low chairs feel effortless.',
+    howItIsBuilt:
+      'Bilateral closed-chain squat hold: quads and glutes resist gravity while mid-back extensors and lower traps hold arms elevated without letting the lower back over-arch.',
+    prerequisites: 'Comfortable descending into a shallow quarter squat without sharp knee pain.',
     setupCues: [
       'Feet hip-width apart (more joint-friendly than feet squeezed together), toes pointing straight ahead.',
-      'Push hips *back* first like sitting onto a low stool behind you — keep shins as vertical as comfortable.',
-      'Weight sits slightly more in heels/mid-foot so you can still wiggle your toes.',
-      'Lift chest forward and draw bottom ribs slightly inward (neutral lower back). Arms overhead or hands at chest.',
+      'Push hips BACK first like sitting onto a low stool behind you — keep shins as vertical as comfortable.',
+      'Weight sits evenly across mid-foot and heels so you can still wiggle your toes.',
+      'Lift chest forward and draw bottom ribs slightly inward. Arms overhead or hands at chest.',
     ],
     feelItHere: 'Immediate heat in quads and glutes, steady work in mid-back holding arms up.',
     commonTraps: [
@@ -314,15 +367,20 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Exhale while pressing heels down to lift; steady belly/rib breathing at top.',
     diagram: 'bridge',
     targetArea: ['Glutes', 'Hamstrings', 'Anterior hip opening', 'Spinal stability'],
+    howItHelps:
+      'Wakes up "sleepy" glutes after sitting all day, strengthens the back side of your body to protect your lower back, and opens the front of your chest and hips gently.',
+    howItIsBuilt:
+      'Supine hip extension: gluteus maximus and hamstrings drive pelvis upward into a straight ramp while core prevents lower-back hyperextension. Feet anchored parallel protect knees.',
+    prerequisites: 'None — gentle and knee-friendly for almost all beginners.',
     setupCues: [
       'Lie on your back, knees bent, feet hip-width apart and flat, roughly close enough to graze heels with fingertips.',
-      'Keep feet parallel (don’t turn toes sharply outward). Gaze straight up — NEVER turn your head left or right while lifted!',
-      'Press through *heels and balls of big toes* equally; squeeze glutes to lift hips until knees, hips, and shoulders form a straight ramp.',
+      'Keep feet parallel. Gaze straight UP — NEVER turn your head left or right while lifted!',
+      'Press through heels and balls of big toes equally; squeeze glutes to lift hips into a straight ramp.',
       'Relax throat and jaw; leave a small gap between chin and chest.',
     ],
     feelItHere: 'Strong squeeze in glutes and light opening across the front of thighs and chest.',
     commonTraps: [
-      { mistake: 'Knees splaying wide apart', fix: 'Imagine gently squeezing a rolled towel between your inner thighs (keep knees parallel).' },
+      { mistake: 'Knees splaying wide apart', fix: 'Imagine gently squeezing a rolled towel between your inner thighs.' },
       { mistake: 'Driving up with lower back instead of glutes', fix: 'Lower hips 20%, tuck tailbone slightly, squeeze glutes hard, then re-lift.' },
     ],
     regression: 'Keep lift modest (half height) with hands flat beside hips for support.',
@@ -339,19 +397,24 @@ export const YOGA_POSES: YogaPose[] = [
     breathCue: 'Slow, wide exhales into pelvic floor and lower back.',
     diagram: 'malasana',
     targetArea: ['Ankles', 'Hips', 'Pelvic floor', 'Lower back release'],
+    howItHelps:
+      'Restores natural human resting mobility in ankles, knees, hips, and lower back — counteracting decades of sitting exclusively in chairs.',
+    howItIsBuilt:
+      'Full triple flexion (ankle dorsiflexion + knee flexion + deep hip flexion/abduction). Elevating heels reduces the ankle requirement so hips can open smoothly right on Day 1.',
+    prerequisites: 'None — slide a rolled towel or book under BOTH heels if they pop off the floor.',
     setupCues: [
-      'Feet slightly wider than hips, toes turned out 15–30° (adjust width to fit *your* hip socket anatomy).',
-      'Lower hips between heels. If heels pop off the floor, slide a rolled towel or folded mat under BOTH heels — completely valid!',
-      'Press upper arms gently inside knees to encourage knees to track over toes.',
+      'Feet slightly wider than hips, toes turned out 15–30° to fit your hip socket anatomy.',
+      'Lower hips between heels. Slide a rolled towel under both heels if needed — completely valid!',
+      'Press upper arms gently inside knees so knees track nicely over toes.',
       'Lift breastbone tall toward thumbs while keeping tailbone heavy toward ground.',
     ],
     feelItHere: 'Deep grounded opening in hips, groin, ankles, and decompressing release in low back.',
     commonTraps: [
-      { mistake: 'Falling backward or rounding into a tight ball because ankles are tight', fix: 'Elevate heels on a folded towel/book — instant biomechanical fix while ankles adapt over weeks.' },
+      { mistake: 'Falling backward because ankles are tight', fix: 'Elevate heels on a folded towel/book — instant fix while ankles adapt over weeks.' },
       { mistake: 'Feet forced strictly parallel causing hip pinching', fix: 'Turn toes out 20–30° and widen stance.' },
     ],
     regression: 'Hold onto a doorframe or sturdy chair leg in front of you while lowering into the squat.',
-    progression: 'Remove heel elevation over time; practice lifting one arm straight up toward the ceiling while rotating chest open.',
+    progression: 'Remove heel elevation over time; practice lifting one arm straight up while rotating chest open.',
     sourceRef: 'Yoga Anatomy · Science of Yoga',
   },
 ];
@@ -437,7 +500,7 @@ export const YOGA_BOOK_CHAPTERS: BookChapter[] = [
         callout: {
           label: 'Common Myth',
           tone: 'trap',
-          text: '“I’m too inflexible to do yoga.” — That’s like saying you’re too dirty to take a shower. Bent knees, rolled towels under heels, and wall support let stiff bodies train the *exact* same target tissues safely.',
+          text: '“I’m too inflexible to do yoga.” — Bent knees, rolled towels under heels, and wall support let stiff bodies train the exact same target tissues safely.',
         },
       },
       {
@@ -464,7 +527,7 @@ export const YOGA_BOOK_CHAPTERS: BookChapter[] = [
     sections: [
       {
         heading: 'Matching Breath to Movement Direction',
-        body: 'Follow this simple rule drawn from classic Hatha sequencing (Light on Yoga) — you never have to memorize breath cues again:',
+        body: 'Follow this simple rule drawn from classic Hatha sequencing (Light on Yoga):',
         bullets: [
           'Opening / Lifting / Extending (Cow, Cobra, Arms Up) → INHALE.',
           'Folding / Rounding / Twisting / Deepening (Cat, Child’s Pose, Forward Fold) → EXHALE.',
@@ -477,7 +540,7 @@ export const YOGA_BOOK_CHAPTERS: BookChapter[] = [
         callout: {
           label: 'Quick Cue',
           tone: 'hint',
-          text: 'Never bounce (ballistic stretching) in yoga holds. Reach your edge at 6/10 intensity, hold still, and soften on the exhale.',
+          text: 'Never bounce in yoga holds. Reach your edge at 6/10 intensity, hold still, and soften on the exhale.',
         },
       },
     ],
@@ -514,7 +577,7 @@ export const YOGA_BOOK_CHAPTERS: BookChapter[] = [
         callout: {
           label: 'On-Point Rule',
           tone: 'accent',
-          text: 'Pair flexibility with active strength (e.g., after stretching hips in Low Lunge, do 20s of Bridge Pose). Strength locks in new mobility so it actually sticks tomorrow.',
+          text: 'Pair flexibility with active strength (after stretching hips in Low Lunge, do 20s of Bridge Pose). Strength locks in new mobility so it actually sticks tomorrow.',
         },
       },
     ],
@@ -544,7 +607,7 @@ export const YOGA_BOOK_CHAPTERS: BookChapter[] = [
         body: 'Lower back discomfort usually means it is compensating for tight hamstrings, tight hip flexors, or unengaged abs/glutes.',
         bullets: [
           'In Forward Fold / Downward Dog → bend your knees more.',
-          'In Cobra / Updog → lower your chest height and press pubic bone down gently.',
+          'In Cobra → lower your chest height and press pubic bone down gently.',
           'In Plank / Low Lunge → tuck your tailbone lightly and exhale bottom ribs inward.',
         ],
       },

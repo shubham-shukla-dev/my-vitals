@@ -32,18 +32,25 @@ const totalLevels = CALISTHENICS_LADDERS.reduce((sum, l) => sum + l.levels.lengt
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href={`${baseUrl}routines`}
+              href={`${baseUrl}start`}
               class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
             >
-              <span>Start Today’s Routine</span>
+              <span>New Here? Start Day 1</span>
               <SectionIcon name="arrow-right" class="h-4 w-4" />
+            </a>
+            <a
+              href={`${baseUrl}routines`}
+              class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+            >
+              <SectionIcon name="routine" class="h-4 w-4 text-[var(--accent)]" />
+              <span>Run Today’s Routine</span>
             </a>
             <a
               href={`${baseUrl}breathing#pacer`}
               class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
             >
               <SectionIcon name="breath" class="h-4 w-4 text-[var(--accent)]" />
-              <span>Open Live Breath Pacer</span>
+              <span>Breath Pacer</span>
             </a>
           </div>
         </div>

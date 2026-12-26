@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import ExerciseVisual from '../../components/visuals/ExerciseVisual.astro';
+import BreathDiagram from '../../components/visuals/BreathDiagram.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const firstDaySteps = [
+  {
+    step: '1',
+    time: '2 min',
+    title: 'Breathe Low & Wide',
+    where: 'Seated or lying on back',
+    action: 'Wrap hands around lower ribs. Inhale gently through your nose for 4s (hands widen sideways). Exhale slowly for 6s.',
+    why: 'Drops shoulder tension immediately and teaches true diaphragm control before you move.',
+    href: 'breathing#pacer',
+    cta: 'Open Breath Pacer',
+  },
+  {
+    step: '2',
+    time: '3 min',
+    title: 'Wake Your Spine & Hips',
+    where: 'Yoga mat or carpet',
+    action: 'Do 8 slow Cat–Cow waves, then hold Low Lunge (40s per side with towel under knee & slight tailbone tuck).',
+    why: 'Lubricates stiff joints so strength work feels smooth instead of tight or pinchy.',
+    href: 'yoga#poses',
+    cta: 'See Yoga Visuals',
+  },
+  {
+    step: '3',
+    time: '4 min',
+    title: 'Try 3 Easy Zero-Gear Moves',
+    where: 'Wall & floor only',
+    action: '1 set each: 10 Wall Push-Ups · 10 Assisted Squats · 6 slow Dead Bugs per side. Stop while form still feels crisp!',
+    why: 'Proves you can build strength safely on Day 1 without equipment or exhaustion.',
+    href: 'calisthenics#ladders',
+    cta: 'Explore 6 Ladders',
+  },
+  {
+    step: '4',
+    time: '1 min',
+    title: 'Reset & Save Your Level',
+    where: 'Floor / Child’s Pose',
+    action: 'Rest in Child’s Pose for 5 slow breaths. Mark Day 1 complete in the 28-Day Foundations Plan.',
+    why: 'Finishing calm reinforces the habit so you actually want to come back tomorrow.',
+    href: 'routines#plan',
+    cta: 'Open 28-Day Plan',
+  },
+];
+
+const glossary = [
+  {
+    term: '3 × 10 reps',
+    plain: 'Do 10 clean repetitions (= 1 set), rest 60–90 seconds, repeat 3 times total.',
+  },
+  {
+    term: 'Tempo (e.g. 3-1-1-0)',
+    plain: '4-number speed code: 3s LOWERING down · 1s PAUSE at hardest point · 1s LIFTING up · 0s pause at top. Slower lowering builds way more control & strength.',
+  },
+  {
+    term: 'Regression / Level 1',
+    plain: 'An easier version of the exact same exercise (e.g., Wall Push-Up instead of Floor Push-Up). Not "cheating" — it is smart joint-safe scaling.',
+  },
+  {
+    term: 'Level-Up Gate',
+    plain: 'The exact crisp-form target you must hit before moving up one difficulty level. Keeps tendons safe and prevents sloppy half-reps.',
+  },
+  {
+    term: 'Tuck Tailbone (Posterior Tilt)',
+    plain: 'Imagine your pelvis is a bucket of water — tilt it slightly backward so water wouldn’t spill out the front. Instantly protects your lower back in planks, lunges & push-ups.',
+  },
+  {
+    term: 'RIR 1–2 (Reps in Reserve)',
+    plain: 'Stop your set when you could still do 1 or 2 crisp reps with good form. Grinding shaky reps early teaches bad patterns.',
+  },
+  {
+    term: 'Thoracic Spine',
+    plain: 'Your upper/mid back (where ribs attach). This area is meant to bend, lift, and rotate freely so your lower back doesn’t take the abuse.',
+  },
+  {
+    term: 'CO₂ Tolerance / BOLT Score',
+    plain: 'How calmly your body handles normal carbon dioxide buildup before signaling "breathe now." Higher = calmer breathing during both stress and exercise.',
+  },
+];
+
+const safetySignals = [
+  {
+    tone: 'good',
+    label: 'Green Light — Keep Going',
+    items: [
+      'Warm muscle fatigue or mild shaking in target muscles (chest, legs, abs, glutes).',
+      'Gentle stretching sensation (4–6 out of 10) inside the belly of a muscle.',
+      'Slightly faster heartbeat while still able to breathe steadily through your nose.',
+    ],
+  },
+  {
+    tone: 'hint',
+    label: 'Yellow Light — Adjust or Regress',
+    items: [
+      'You have to hold your breath or clench your jaw to finish a rep or yoga hold.',
+      'Hips sag in plank, knees cave in during squats, or heels lift off ground.',
+      'Feeling dizzy during breathwork — pause immediately and breathe normally.',
+    ],
+  },
+  {
+    tone: 'trap',
+    label: 'Red Light — Stop That Exercise',
+    items: [
+      'Sharp, stabbing, pinching, or clicking pain inside a joint (wrist, front shoulder, kneecap, spine).',
+      'Tingling, numbness, or pain radiating down an arm or leg.',
+      'Pain that gets progressively sharper during a set or lingers heavily the next day.',
+    ],
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Start Here · Complete Beginner Roadmap — My Vitals"
+  description="Plain-English Day-1 guide to starting Yoga, Zero-Equipment Calisthenics, and Breathing Exercises safely — with visual cues, glossary, and your first 10 minutes."
+>
+  <!-- Hero -->
+  <section class="border-b border-[var(--border)] bg-[var(--bg)]/55 py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <Badge variant="accent">Beginner’s Guide · Start in 10 Minutes</Badge>
+      <h1 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[var(--text)] sm:text-5xl">
+        New here? This is your exact Day-1 playbook.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+        No equipment to buy. No flexibility required. No confusing jargon. Read this page once (about 4 minutes) and you will know how to safely guide yourself across Yoga, Calisthenics, and Breathing for months.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#first-10" class="inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] hover:opacity-90">
+          Do Your First 10 Minutes ↓
+        </a>
+        <a href="#decoder" class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)]">
+          Read Plain-English Glossary
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How the 3 Pillars Fit Together -->
+  <section class="py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="The Big Picture"
+        title="How Yoga, Calisthenics & Breathing Work Together"
+        subtitle="Each pillar solves a different job. Together they build a body that feels strong, loose, and calm."
+      />
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <Badge variant="good">1 · Breathing</Badge>
+          <h3 class="mt-3 font-display text-xl font-bold text-[var(--text)]">The Steering Wheel</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Controls your nervous system, energy level, and core bracing. Helps you calm stress in 60 seconds, sleep faster, and stay steady inside tough exercises.
+          </p>
+          <a href={`${baseUrl}breathing`} class="mt-4 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">Open Breathing →</a>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <Badge variant="accent2">2 · Yoga</Badge>
+          <h3 class="mt-3 font-display text-xl font-bold text-[var(--text)]">The Joint Oil</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Unlocks stiff hips, ankles, and upper back from sitting. Gives you smooth, pain-free range of motion so strength exercises hit muscles instead of straining joints.
+          </p>
+          <a href={`${baseUrl}yoga`} class="mt-4 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">Open Yoga →</a>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <Badge variant="accent">3 · Calisthenics</Badge>
+          <h3 class="mt-3 font-display text-xl font-bold text-[var(--text)]">The Engine</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Builds real functional strength using only your body weight, floor, and wall. Clear progression ladders make you measurably stronger week after week.
+          </p>
+          <a href={`${baseUrl}calisthenics`} class="mt-4 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">Open Calisthenics →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your First 10 Minutes Checklist -->
+  <section id="first-10" class="scroll-mt-20 border-t border-[var(--border)] py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="Do This Today"
+        title="Your Exact First 10-Minute Session"
+        subtitle="You don’t need a 60-minute plan. Follow these 4 tiny steps today using only a floor or mat and a blank wall."
+      />
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {firstDaySteps.map((s) => (
+          <article class="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Step {s.step} · {s.time}</span>
+              <span class="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">{s.where}</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold text-[var(--text)]">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text)]">{s.action}</p>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+              <strong class="text-[var(--accent)]">Why it matters:</strong> {s.why}
+            </p>
+            <a href={`${baseUrl}${s.href}`} class="mt-auto pt-4 text-xs font-semibold text-[var(--accent)] hover:underline">
+              {s.cta} →
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- Visual Starter Preview -->
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ExerciseVisual figureId="wall-pushup" label="Wall Push-Up starter visual" compact />
+        <ExerciseVisual figureId="cat-cow" label="Cat-Cow starter visual" compact />
+        <ExerciseVisual figureId="dead-bug" label="Dead Bug starter visual" compact />
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Breathing Primer -->
+  <section class="border-t border-[var(--border)] py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="Master Rule #1"
+        title="Learn Proper Breathing Before Anything Else"
+        subtitle="Toggle Inhale vs. Exhale below to see exactly what your ribs and diaphragm should do during every practice."
+      />
+      <BreathDiagram />
+    </div>
+  </section>
+
+  <!-- Green / Yellow / Red Self-Safety Guide -->
+  <section class="border-t border-[var(--border)] py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="Self-Guided Safety"
+        title="How to Know If You’re Doing It Right"
+        subtitle="Use this traffic-light guide anytime you practice alone without a coach watching."
+      />
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {safetySignals.map((sig) => (
+          <article
+            class={`rounded-2xl border p-5 ${
+              sig.tone === 'good'
+                ? 'border-[var(--good)]/30 bg-[var(--good-soft)]/45'
+                : sig.tone === 'hint'
+                  ? 'border-[var(--hint)]/30 bg-[var(--hint-soft)]/50'
+                  : 'border-[var(--trap)]/30 bg-[var(--trap-soft)]/45'
+            }`}
+          >
+            <h3
+              class={`font-display text-base font-bold ${
+                sig.tone === 'good'
+                  ? 'text-[var(--good)]'
+                  : sig.tone === 'hint'
+                    ? 'text-[var(--hint)]'
+                    : 'text-[var(--trap)]'
+              }`}
+            >
+              {sig.label}
+            </h3>
+            <ul class="mt-3 space-y-2 text-xs leading-relaxed text-[var(--text)]">
+              {sig.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Plain-English Glossary Decoder -->
+  <section id="decoder" class="scroll-mt-20 border-t border-[var(--border)] py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader
+        eyebrow="Quick Decoder"
+        title="Plain-English Training Glossary"
+        subtitle="Whenever you spot a training term on this site, here is what it actually means in everyday words."
+      />
+      <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {glossary.map((g) => (
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <dt class="font-display text-sm font-bold text-[var(--accent)]">{g.term}</dt>
+            <dd class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{g.plain}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 rounded-3xl border border-[var(--accent)]/30 bg-[var(--accent-soft)]/55 p-6 text-center sm:p-8">
+        <h2 class="font-display text-2xl font-bold text-[var(--text)]">Ready to start for real?</h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm text-[var(--text-muted)]">
+          Launch our guided 7-minute Desk Reset or 12-minute Morning Ignition — with hands-free voice coaching built right in.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a href={`${baseUrl}routines`} class="inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-contrast)] hover:opacity-90">
+            Launch Guided Timer →
+          </a>
+          <a href={`${baseUrl}library`} class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)]">
+            Browse Books &amp; Playlists
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

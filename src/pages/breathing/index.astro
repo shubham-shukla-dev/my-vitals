@@ -2,6 +2,7 @@
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
 import BreathPacer from '../../components/interactive/BreathPacer.astro';
+import BreathDiagram from '../../components/visuals/BreathDiagram.astro';
 import InteractiveBook from '../../components/sections/InteractiveBook.astro';
 import { BREATH_PROTOCOLS, BREATHING_BOOK_CHAPTERS } from '../../data/breathing';
 
@@ -41,8 +42,9 @@ const cats = ['All', 'Downshift', 'Balance', 'Focus', 'Energize'] as const;
 
   <!-- Live Interactive Breath Pacer + BOLT Score -->
   <section class="py-10 sm:py-12">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
       <BreathPacer />
+      <BreathDiagram />
     </div>
   </section>
 
@@ -95,7 +97,12 @@ const cats = ['All', 'Downshift', 'Balance', 'Focus', 'Energize'] as const;
               </span>
             </div>
 
-            <p class="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">{p.mechanics}</p>
+            <div class="mt-3 space-y-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 p-3 text-xs leading-relaxed">
+              <p><strong class="text-[var(--accent)]">How it helps you:</strong> <span class="text-[var(--text)]">{p.howItHelps}</span></p>
+              <p><strong class="text-[var(--text)]">Prerequisites:</strong> <span class="text-[var(--text-muted)]">{p.prerequisites}</span></p>
+            </div>
+
+            <p class="mt-3 text-xs leading-relaxed text-[var(--text-muted)]"><strong class="text-[var(--text)]">How it works:</strong> {p.mechanics}</p>
 
             <div class="mt-3 flex flex-wrap gap-1.5">
               {p.bestFor.map((use) => (
